@@ -1,0 +1,5046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LockGrid V2.5 — Personalized Lock Screen Studio</title>
+  <meta name="description" content="Craft minimalist iOS & Android lock screen wallpapers tailored to your phone, photo backdrop, and exact remaining time with 5 visual concepts and smart insights.">
+  <meta name="theme-color" content="#070709">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="LockGrid V2.5 — Personalized Lock Screen Studio">
+  <meta property="og:description" content="Turn your time into art. Year Progress, Target Countdown & Life in Weeks wallpapers with 5 visual concepts, gallery photo backgrounds, and smart time perspectives.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LockGrid V2.5 — Personalized Lock Screen Studio">
+  <meta name="twitter:description" content="Free, zero-watermark HD wallpapers for iPhone & Android with personalized setup.">
+
+  <!-- Favicons (Inline Data URI for file:// + fallback SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Ccircle cx='19' cy='19' r='5' fill='%23f4f4f5'/%3E%3Ccircle cx='32' cy='19' r='5' fill='%23f4f4f5'/%3E%3Ccircle cx='45' cy='19' r='5' fill='%23f4f4f5'/%3E%3Ccircle cx='19' cy='32' r='5' fill='%23f4f4f5'/%3E%3Ccircle cx='32' cy='32' r='7.5' fill='none' stroke='%2310b981' stroke-width='1.8' opacity='.6'/%3E%3Ccircle cx='32' cy='32' r='4.8' fill='%2310b981'/%3E%3Ccircle cx='45' cy='32' r='5' fill='%233f3f46'/%3E%3Ccircle cx='19' cy='45' r='5' fill='%233f3f46'/%3E%3Ccircle cx='32' cy='45' r='5' fill='%2327272a'/%3E%3Ccircle cx='45' cy='45' r='5' fill='%2327272a'/%3E%3C/svg%3E">
+  <link rel="alternate icon" type="image/svg+xml" href="./favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-app: #070709;
+      --bg-surface: rgba(16, 16, 20, 0.84);
+      --bg-surface-solid: #111115;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --bg-input: rgba(8, 8, 11, 0.92);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-ui: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --shadow-studio: 0 32px 90px -24px rgba(0, 0, 0, 0.94), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-geo: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(56, 189, 248, 0.06), transparent 42%),
+        radial-gradient(circle at 84% 88%, rgba(16, 185, 129, 0.065), transparent 44%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.015), transparent 60%);
+      z-index: 0;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ============================================================
+       Header
+       ============================================================ */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 22px;
+      background: rgba(7, 7, 9, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-strong);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost svg {
+      width: 13.5px;
+      height: 13.5px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost.accent-outline {
+      border-color: rgba(16, 185, 129, 0.34);
+      background: rgba(16, 185, 129, 0.08);
+      color: #6ee7b7;
+    }
+
+    .btn-ghost.accent-outline:hover {
+      background: rgba(16, 185, 129, 0.16);
+      color: #fff;
+    }
+
+    /* ============================================================
+       Main Workspace Layout
+       ============================================================ */
+    .workspace {
+      position: relative;
+      z-index: 1;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      display: grid;
+      grid-template-columns: minmax(340px, 1fr) 446px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ============================================================
+       Left / Center Preview Stage (iOS & Android Authentic Mockups)
+       ============================================================ */
+    .preview-stage {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      min-height: calc(100vh - 108px);
+      padding: 6px 0 10px;
+    }
+
+    .phone-frame-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .phone-frame {
+      position: relative;
+      height: min(74vh, 720px);
+      aspect-ratio: 1179 / 2556;
+      max-width: 100%;
+      padding: 10px;
+      background: linear-gradient(145deg, #52525b 0%, #27272a 26%, #18181b 55%, #3f3f46 82%, #27272a 100%);
+      box-shadow:
+        0 40px 100px -24px rgba(0, 0, 0, 0.96),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.34),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.72);
+      transition: aspect-ratio 0.25s ease, border-radius 0.25s ease;
+    }
+
+    /* iOS Frame Geometry */
+    .phone-frame.os-ios {
+      border-radius: 50px;
+    }
+
+    .phone-frame.os-ios::before {
+      content: '';
+      position: absolute;
+      left: -3px;
+      top: 19%;
+      width: 3px;
+      height: 26px;
+      border-radius: 3px 0 0 3px;
+      background: #3f3f46;
+      box-shadow: 0 42px 0 0 #3f3f46, 0 88px 0 0 #3f3f46;
+    }
+
+    .phone-frame.os-ios::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: 25%;
+      width: 3px;
+      height: 60px;
+      border-radius: 0 3px 3px 0;
+      background: #3f3f46;
+    }
+
+    /* Android Frame Geometry */
+    .phone-frame.os-android {
+      border-radius: 30px;
+      padding: 8px;
+      background: linear-gradient(160deg, #3f3f46 0%, #18181b 45%, #27272a 100%);
+    }
+
+    .phone-frame.os-android::before {
+      content: none;
+    }
+
+    .phone-frame.os-android::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: 21%;
+      width: 3px;
+      height: 64px;
+      border-radius: 0 3px 3px 0;
+      background: #3f3f46;
+      box-shadow: 0 80px 0 0 #3f3f46;
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      transition: border-radius 0.25s ease;
+    }
+
+    .phone-frame.os-ios .phone-screen {
+      border-radius: 41px;
+    }
+
+    .phone-frame.os-android .phone-screen {
+      border-radius: 23px;
+    }
+
+    #wallpaperCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* OS Overlay shared */
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.94);
+      transition: opacity 0.22s ease, color 0.25s ease;
+      user-select: none;
+    }
+
+    .lock-overlay.hidden-ui {
+      opacity: 0;
+    }
+
+    .lock-overlay.light-theme {
+      color: rgba(15, 23, 42, 0.9);
+    }
+
+    /* iOS Overlay Elements */
+    .overlay-ios {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding: 0 7% 2.6%;
+    }
+
+    .ios-top-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 3.4%;
+    }
+
+    .ios-status-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.4%;
+      margin-bottom: 5.5%;
+      font-size: clamp(9px, 1.3vh, 11px);
+      font-weight: 600;
+    }
+
+    .dynamic-island {
+      width: 31%;
+      aspect-ratio: 125 / 36;
+      border-radius: 999px;
+      background: #000;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .dynamic-island::after {
+      content: '';
+      position: absolute;
+      right: 12%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 9%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #1e293b, #020617 70%);
+      box-shadow: inset 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .status-icons svg {
+      height: clamp(8px, 1.1vh, 10px);
+      width: auto;
+      fill: currentColor;
+    }
+
+    .ios-date {
+      font-size: clamp(11px, 1.7vh, 14.5px);
+      font-weight: 600;
+      opacity: 0.92;
+      margin-bottom: 0.4%;
+    }
+
+    .ios-clock {
+      font-family: 'SF Pro Rounded', 'SF Pro Display', 'Inter', -apple-system, sans-serif;
+      font-size: clamp(46px, 8vh, 72px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.16);
+    }
+
+    .light-theme .ios-clock {
+      text-shadow: none;
+    }
+
+    .ios-widgets-row {
+      margin-top: 4.5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .ios-widgets-row.hidden-widgets {
+      opacity: 0;
+      transform: translateY(-5px) scale(0.96);
+    }
+
+    .widget-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: clamp(8.5px, 1.1vh, 10px);
+      font-weight: 600;
+    }
+
+    .widget-circle {
+      width: clamp(30px, 4.5vh, 40px);
+      height: clamp(30px, 4.5vh, 40px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: clamp(8px, 1.05vh, 9.5px);
+      font-weight: 700;
+    }
+
+    .light-theme .widget-chip,
+    .light-theme .widget-circle {
+      background: rgba(15, 23, 42, 0.08);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    .os-bottom-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 1%;
+    }
+
+    .os-bottom-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+    }
+
+    .os-round-btn {
+      width: clamp(32px, 4.7vh, 42px);
+      height: clamp(32px, 4.7vh, 42px);
+      border-radius: 50%;
+      background: rgba(24, 24, 27, 0.42);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .light-theme .os-round-btn {
+      background: rgba(255, 255, 255, 0.5);
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
+
+    .os-round-btn svg {
+      width: 44%;
+      height: 44%;
+    }
+
+    .ios-home-indicator {
+      width: 38%;
+      height: 4px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.8;
+      margin: 2px auto 0;
+    }
+
+    /* Android Overlay Elements */
+    .overlay-android {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding: 0 6.5% 2.4%;
+    }
+
+    .android-top-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 2.6%;
+    }
+
+    .android-status-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      font-size: clamp(8.5px, 1.2vh, 10.5px);
+      font-weight: 500;
+      margin-bottom: 6.5%;
+      opacity: 0.9;
+    }
+
+    .android-punch-hole {
+      width: clamp(9px, 1.4vh, 12px);
+      height: clamp(9px, 1.4vh, 12px);
+      border-radius: 50%;
+      background: #000;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 0 2px rgba(56, 189, 248, 0.35);
+    }
+
+    .android-status-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .android-status-right svg {
+      height: clamp(8.5px, 1.15vh, 10.5px);
+      width: auto;
+      fill: currentColor;
+    }
+
+    .android-glance {
+      font-family: var(--font-geo);
+      font-size: clamp(11px, 1.6vh, 13.5px);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      opacity: 0.92;
+      margin-bottom: 1.4%;
+    }
+
+    .android-clock {
+      font-family: var(--font-geo);
+      font-size: clamp(46px, 8.2vh, 72px);
+      font-weight: 500;
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .android-widgets-row {
+      margin-top: 4.2%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .android-widgets-row.hidden-widgets {
+      opacity: 0;
+      transform: translateY(-5px) scale(0.96);
+    }
+
+    .android-gesture-bar {
+      width: 30%;
+      height: 3.5px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.72;
+      margin: 2px auto 0;
+    }
+
+    /* Preview Toolbar */
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      transition: all 0.16s ease;
+    }
+
+    .pill-toggle:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .pill-toggle.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .pill-toggle.active .pill-dot {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 15px;
+      background: var(--border-subtle);
+    }
+
+    .res-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      padding: 0 8px;
+    }
+
+    /* ============================================================
+       Right Control Deck (For You vs Full Studio)
+       ============================================================ */
+    .control-deck {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: var(--shadow-studio);
+      overflow: hidden;
+    }
+
+    /* Top Workspace Switcher */
+    .deck-top-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .deck-mode-tab {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: all 0.18s ease;
+    }
+
+    .deck-mode-tab:hover {
+      color: #fff;
+    }
+
+    .deck-mode-tab.active {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Full Studio Sub-Tabs */
+    .studio-subtabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .subtab-btn {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .subtab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .subtab-btn.active {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .deck-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Calm Cards inside "For You" & Studio */
+    .calm-card {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      font-size: 12px;
+    }
+
+    .profile-pill-text {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+      color: #d1fae5;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #34d399;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .link-btn:hover {
+      color: #6ee7b7;
+    }
+
+    /* Smart Insight Editorial Box */
+    .insight-box {
+      position: relative;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .insight-quote {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.28;
+      color: #fff;
+      margin: 0 0 10px;
+    }
+
+    .insight-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-strong);
+    }
+
+    .mini-switch-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Forms */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .field-value {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-primary);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8);
+      cursor: pointer;
+    }
+
+    /* Segmented & Chips */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mode-btn {
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn:hover {
+      color: #fff;
+    }
+
+    .mode-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--border-strong);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .chip-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #fff;
+    }
+
+    .chip-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .chip-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .chip-grid-2 .chip-btn,
+    .chip-grid-4 .chip-btn {
+      text-align: center;
+      padding: 8px 6px;
+    }
+
+    /* Concept Cards Grid (5 concepts) */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .concept-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 4px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .concept-card:hover {
+      border-color: var(--border-strong);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .concept-card.active {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.22);
+    }
+
+    .concept-card svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: currentColor;
+    }
+
+    /* Quick Backdrop Strip (For You) */
+    .quick-theme-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+
+    .quick-swatch {
+      position: relative;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0;
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quick-swatch:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .quick-swatch.active {
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4);
+    }
+
+    .quick-swatch.photo-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .quick-swatch.photo-btn:hover {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: #10b981;
+      color: #fff;
+    }
+
+    /* Photo Dropzone */
+    .photo-dropzone {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      background: rgba(0, 0, 0, 0.28);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .photo-dropzone:hover {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .photo-drop-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .photo-drop-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .photo-drop-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-danger-mini {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      background: rgba(244, 63, 94, 0.1);
+      color: #fda4af;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .btn-danger-mini:hover {
+      background: rgba(244, 63, 94, 0.2);
+      color: #fff;
+    }
+
+    /* Theme Grid (Full Studio) */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .theme-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.025);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .theme-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-strong);
+    }
+
+    .theme-card.active {
+      border-color: rgba(255, 255, 255, 0.44);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .theme-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .theme-swatch-dot {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .theme-name {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .theme-sub {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Color Swatches */
+    .color-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-dot {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 0;
+      transition: transform 0.14s ease;
+    }
+
+    .swatch-dot:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch-dot.active {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
+    }
+
+    .color-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px 3px 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+
+    input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border: none;
+      border-radius: 50%;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+    }
+
+    /* Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #09090b;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #09090b;
+    }
+
+    /* Switches */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .switch-btn {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0;
+      transition: background 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-btn::after {
+      content: '';
+      position: absolute;
+      top: 2.5px;
+      left: 2.5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.18s ease;
+    }
+
+    .switch-btn.active {
+      background: #10b981;
+    }
+
+    .switch-btn.active::after {
+      transform: translateX(16px);
+    }
+
+    /* Animate Button */
+    .animate-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-animate {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      background: rgba(16, 185, 129, 0.1);
+      color: #34d399;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-animate:hover {
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    .btn-animate.playing {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fb7185;
+    }
+
+    /* Mini Stats */
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mini-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .mini-stat-num {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .mini-stat-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .open-studio-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .open-studio-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-color: var(--border-strong);
+    }
+
+    /* Sticky Export Bar */
+    .export-bar {
+      padding: 14px 18px 16px;
+      background: rgba(12, 12, 16, 0.95);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .export-actions {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #f4f4f5 0%, #d4d4d8 100%);
+      color: #09090b;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px -6px rgba(255, 255, 255, 0.25);
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn-primary.emerald {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      color: #042f2e;
+      box-shadow: 0 10px 28px -8px rgba(16, 185, 129, 0.55);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .export-footnote {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       Guided Personalization Onboarding Wizard
+       ============================================================ */
+    .wizard-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 5, 7, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .wizard-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .wizard-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 26px;
+      background: linear-gradient(165deg, rgba(22, 22, 28, 0.96) 0%, rgba(12, 12, 16, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      padding: 24px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.25s ease;
+    }
+
+    .wizard-backdrop.open .wizard-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .wizard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wizard-progress {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wiz-dot {
+      height: 5px;
+      width: 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      transition: all 0.22s ease;
+    }
+
+    .wiz-dot.active {
+      width: 38px;
+      background: #10b981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
+    }
+
+    .wiz-dot.done {
+      background: rgba(16, 185, 129, 0.55);
+    }
+
+    .wiz-step-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .wiz-skip {
+      background: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .wiz-skip:hover {
+      color: #fff;
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .wiz-heading {
+      margin: 0 0 5px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    .wiz-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .wiz-os-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .wiz-os-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.025);
+      transition: all 0.18s ease;
+    }
+
+    .wiz-os-card:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .wiz-os-card.active {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.1);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 12px 30px -10px rgba(16, 185, 129, 0.25);
+    }
+
+    .wiz-os-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .wiz-os-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .wiz-chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .wiz-chapter-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.025);
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .wiz-chapter-card:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .wiz-chapter-card.active {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .wiz-chap-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      background: rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+    }
+
+    .wiz-chap-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .wiz-chap-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .wiz-inline-panel {
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wiz-vibe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .wiz-vibe-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .wiz-vibe-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .wiz-vibe-btn.active {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .wiz-vibe-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .wizard-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ============================================================
+       Modals & Toast
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background: #121216;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+      padding: 22px 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .guide-step {
+      display: flex;
+      gap: 11px;
+      padding: 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 9px;
+    }
+
+    .guide-num {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guide-body h4 { margin: 0 0 2px; font-size: 13px; color: #fff; }
+    .guide-body p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+
+    .save-preview-img {
+      display: block;
+      max-width: 100%;
+      max-height: 60vh;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      -webkit-touch-callout: default;
+    }
+
+    .save-tip {
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 200;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(20, 20, 24, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 14px 14px 28px;
+        gap: 18px;
+      }
+
+      .preview-stage {
+        position: static;
+        min-height: auto;
+      }
+
+      .phone-frame {
+        height: min(60vh, 500px);
+      }
+
+      .brand-tagline {
+        display: none;
+      }
+
+      .btn-ghost span.hide-sm {
+        display: none;
+      }
+
+      .export-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .field-grid,
+      .wiz-os-grid,
+      .wiz-vibe-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .concept-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .quick-theme-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .wizard-card {
+        padding: 18px 18px 16px;
+      }
+
+      .wiz-heading {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden file input for Gallery Photo Upload -->
+  <input type="file" id="photoUploadInput" accept="image/*" class="hidden">
+
+  <!-- Top Header -->
+  <header class="studio-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34">
+          <rect width="64" height="64" rx="14" fill="#09090b"/>
+          <circle cx="19" cy="19" r="5" fill="#f4f4f5"/>
+          <circle cx="32" cy="19" r="5" fill="#f4f4f5"/>
+          <circle cx="45" cy="19" r="5" fill="#f4f4f5"/>
+          <circle cx="19" cy="32" r="5" fill="#f4f4f5"/>
+          <circle cx="32" cy="32" r="7.5" fill="none" stroke="#10b981" stroke-width="1.8" opacity="0.6"/>
+          <circle cx="32" cy="32" r="4.8" fill="#10b981"/>
+          <circle cx="45" cy="32" r="5" fill="#3f3f46"/>
+          <circle cx="19" cy="45" r="5" fill="#3f3f46"/>
+          <circle cx="32" cy="45" r="5" fill="#27272a"/>
+          <circle cx="45" cy="45" r="5" fill="#27272a"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <span class="brand-name">LockGrid</span>
+          <span class="brand-badge">V2.5</span>
+        </div>
+        <span class="brand-tagline">Personalized Lock Screen Studio</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="btn-ghost accent-outline" id="btnOpenWizard" title="Re-open personalization wizard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"></path>
+        </svg>
+        <span class="hide-sm">Setup Wizard</span>
+      </button>
+
+      <button type="button" class="btn-ghost" id="btnRandomize" title="Randomize style">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"></polyline>
+          <line x1="4" y1="20" x2="21" y2="3"></line>
+          <polyline points="21 16 21 21 16 21"></polyline>
+          <line x1="15" y1="15" x2="21" y2="21"></line>
+          <line x1="4" y1="4" x2="9" y2="9"></line>
+        </svg>
+        <span class="hide-sm">Shuffle</span>
+      </button>
+
+      <button type="button" class="btn-ghost" id="btnSharePreset" title="Copy preset link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+        <span class="hide-sm">Share</span>
+      </button>
+
+      <button type="button" class="btn-ghost" id="btnGuide" title="Save and automate guide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span class="hide-sm">Guide</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+
+    <!-- Left / Center Stage: Dynamic iOS or Android Mockup -->
+    <section class="preview-stage" aria-label="Phone lock screen preview">
+      <div class="phone-frame-wrapper">
+        <div class="phone-frame os-ios" id="phoneFrame">
+          <div class="phone-screen">
+            <canvas id="wallpaperCanvas" width="1179" height="2556"></canvas>
+
+            <!-- Pure HTML/CSS OS Preview Overlay (Never exported in PNG) -->
+            <div class="lock-overlay" id="lockOverlay" aria-hidden="true">
+
+              <!-- iOS Overlay -->
+              <div class="overlay-ios" id="overlayIOS">
+                <div class="ios-top-group">
+                  <div class="ios-status-bar">
+                    <span>5G</span>
+                    <div class="dynamic-island"></div>
+                    <div class="status-icons">
+                      <svg viewBox="0 0 18 12">
+                        <rect x="0" y="8" width="3" height="4" rx="0.8"/>
+                        <rect x="4.5" y="5.5" width="3" height="6.5" rx="0.8"/>
+                        <rect x="9" y="3" width="3" height="9" rx="0.8"/>
+                        <rect x="13.5" y="0.5" width="3" height="11.5" rx="0.8"/>
+                      </svg>
+                      <svg viewBox="0 0 25 12">
+                        <rect x="0.8" y="0.8" width="20.4" height="10.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                        <rect x="2.8" y="2.8" width="15" height="6.4" rx="1.2"/>
+                        <path d="M23 4v4a1.6 1.6 0 0 0 0-4z" opacity="0.55"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="ios-date" id="iosDate">Saturday, Dec 19</div>
+                  <div class="ios-clock" id="iosClock">09:41</div>
+                  <div class="ios-widgets-row hidden-widgets" id="iosWidgets">
+                    <div class="widget-circle">18°</div>
+                    <div class="widget-chip"><span id="iosWidgetDate">SAT · 19</span></div>
+                    <div class="widget-circle">84%</div>
+                  </div>
+                </div>
+
+                <div class="os-bottom-group">
+                  <div class="os-bottom-buttons">
+                    <div class="os-round-btn">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 2h8a1 1 0 0 1 1 1v3.17a3 3 0 0 1-.88 2.12l-.62.62a2 2 0 0 0-.5 1.32V20a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-9.77a2 2 0 0 0-.5-1.32l-.62-.62A3 3 0 0 1 7 6.17V3a1 1 0 0 1 1-1zm4 9a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/>
+                      </svg>
+                    </div>
+                    <div class="os-round-btn">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 4h6l1.6 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.4L9 4zm3 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="ios-home-indicator"></div>
+                </div>
+              </div>
+
+              <!-- Android Overlay -->
+              <div class="overlay-android hidden" id="overlayAndroid">
+                <div class="android-top-group">
+                  <div class="android-status-bar">
+                    <span>Carrier</span>
+                    <div class="android-punch-hole"></div>
+                    <div class="android-status-right">
+                      <span style="font-size:9px;font-weight:700;">5G</span>
+                      <svg viewBox="0 0 16 12">
+                        <path d="M8 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm-3.6-3.2a5.2 5.2 0 0 1 7.2 0l-1.1 1.1a3.7 3.7 0 0 0-5 0L4.4 8zm-2.8-2.8a9 9 0 0 1 12.8 0l-1.1 1.1a7.4 7.4 0 0 0-10.6 0L1.6 5.2z"/>
+                      </svg>
+                      <svg viewBox="0 0 10 14">
+                        <rect x="3" y="0.6" width="4" height="1.5" rx="0.5"/>
+                        <rect x="1.2" y="2.2" width="7.6" height="11" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.1"/>
+                        <rect x="2.6" y="4.8" width="4.8" height="7" rx="0.6"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="android-glance" id="androidDate">Sat, Dec 19  ·  ☀ 18°</div>
+                  <div class="android-clock" id="androidClock">09:41</div>
+                  <div class="android-widgets-row hidden-widgets" id="androidWidgets">
+                    <div class="widget-chip"><span>🔔 Focus On</span></div>
+                    <div class="widget-chip"><span>84% · 3h left</span></div>
+                  </div>
+                </div>
+
+                <div class="os-bottom-group">
+                  <div class="os-bottom-buttons">
+                    <div class="os-round-btn">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                        <line x1="2" y1="10" x2="22" y2="10"/>
+                      </svg>
+                    </div>
+                    <div class="os-round-btn">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 4h6l1.6 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.4L9 4zm3 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="android-gesture-bar"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview Toolbar -->
+      <div class="preview-toolbar">
+        <button type="button" class="pill-toggle active" id="toggleOSQuick" title="Switch iOS / Android mockup">
+          <span class="pill-dot"></span>
+          <span id="osQuickLabel">iOS</span>
+        </button>
+        <button type="button" class="pill-toggle active" id="toggleLockUI">
+          <span class="pill-dot"></span>
+          <span>Lock UI</span>
+        </button>
+        <button type="button" class="pill-toggle" id="toggleWidgets">
+          <span class="pill-dot"></span>
+          <span>Widgets</span>
+        </button>
+        <button type="button" class="pill-toggle" id="toggleLiveClock">
+          <span id="liveClockLabel">09:41</span>
+        </button>
+        <div class="toolbar-divider"></div>
+        <span class="res-badge" id="resolutionBadge">1179 × 2556 · PNG</span>
+      </div>
+    </section>
+
+    <!-- Right Panel: Calm "For You" vs Organized "Full Studio" -->
+    <aside class="control-deck" aria-label="Customization studio">
+
+      <!-- Top Dual-Mode Switcher -->
+      <div class="deck-top-tabs" role="tablist">
+        <button type="button" class="deck-mode-tab active" data-deck="foryou">✨ For You</button>
+        <button type="button" class="deck-mode-tab" data-deck="studio">🎛️ Full Studio</button>
+      </div>
+
+      <!-- Full Studio Sub-Tabs (Only visible in Full Studio) -->
+      <div class="studio-subtabs hidden" id="studioSubtabs" role="tablist">
+        <button type="button" class="subtab-btn active" data-subtab="mode">Mode</button>
+        <button type="button" class="subtab-btn" data-subtab="concept">Concept</button>
+        <button type="button" class="subtab-btn" data-subtab="backdrop">Backdrop</button>
+        <button type="button" class="subtab-btn" data-subtab="device">Device</button>
+      </div>
+
+      <!-- ====================================================
+           VIEW A: ✨ FOR YOU (Calm, Personalized)
+           ==================================================== -->
+      <div class="deck-body" id="deckForYou">
+
+        <div class="profile-pill">
+          <span class="profile-pill-text" id="profilePillText">📱 iPhone 16 / 15 Pro · Year Progress</span>
+          <button type="button" class="link-btn" id="btnChangeSetup">Change Setup</button>
+        </div>
+
+        <!-- Card 1: Smart Time Perspective -->
+        <div class="calm-card">
+          <div class="section-header">
+            <span class="section-title">Your Time Perspective</span>
+            <span class="section-meta" id="fyInsightCount">1 / 6</span>
+          </div>
+          <div class="insight-box">
+            <p class="insight-quote" id="fyInsightQuote">"192 waking hours left — spend them intentionally."</p>
+            <div class="insight-controls">
+              <button type="button" class="btn-mini" id="btnNextInsightFY">↻ Next Perspective</button>
+              <label class="mini-switch-inline">
+                <span>Show on Wallpaper</span>
+                <button type="button" class="switch-btn active" id="toggleInsightFY" role="switch" aria-checked="true"></button>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Active Mode Focus (Only controls for active mode!) -->
+        <div class="calm-card" id="fyFocusCard">
+          <div class="section-header">
+            <span class="section-title" id="fyFocusTitle">Year Progress</span>
+            <button type="button" class="btn-animate" id="btnAnimateFY">
+              <span id="animateFYIcon">▶</span>
+              <span id="animateFYText">Play</span>
+            </button>
+          </div>
+
+          <div id="fyYearControls" class="field">
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="fyYearSelect">Year</label>
+                <select id="fyYearSelect">
+                  <option value="2025">2025</option>
+                  <option value="2026" selected>2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2028">2028 (Leap)</option>
+                  <option value="2029">2029</option>
+                  <option value="2030">2030</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="field-label">Remaining</span>
+                <div class="mini-stats" style="padding:7px 9px;">
+                  <div class="mini-stat" style="grid-column:span 3;flex-direction:row;justify-content:center;gap:6px;">
+                    <span class="mini-stat-num" id="fyYearDaysLeft">12D</span>
+                    <span class="mini-stat-label" id="fyYearPct">96.7%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="fyCdControls" class="hidden" style="display:flex;flex-direction:column;gap:9px;">
+            <input type="text" id="fyGoalTitle" maxlength="28" placeholder="Goal title (e.g. MONK MODE)">
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="fyCdTarget">Target Date</label>
+                <input type="date" id="fyCdTarget">
+              </div>
+              <div class="field">
+                <span class="field-label">Quick Range</span>
+                <div class="pill-row">
+                  <button type="button" class="chip-btn" data-cd-preset="30">30d</button>
+                  <button type="button" class="chip-btn" data-cd-preset="75">75</button>
+                  <button type="button" class="chip-btn" data-cd-preset="90">90d</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="fyLifeControls" class="hidden">
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="fyBirthDate">Birth Date</label>
+                <input type="date" id="fyBirthDate" value="2000-06-15">
+              </div>
+              <div class="field">
+                <label class="field-label" for="fyExpectancy">Expectancy</label>
+                <select id="fyExpectancy">
+                  <option value="75">75 Years</option>
+                  <option value="80" selected>80 Years</option>
+                  <option value="85">85 Years</option>
+                  <option value="90">90 Years</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Concept & Backdrop -->
+        <div class="calm-card">
+          <div class="section-header">
+            <span class="section-title">Visual Concept</span>
+            <span class="section-meta" id="fyConceptLabel">Dot Matrix</span>
+          </div>
+          <div class="concept-grid" id="fyConceptGrid"></div>
+
+          <div class="section-header" style="margin-top:4px;">
+            <span class="section-title">Backdrop</span>
+            <span class="section-meta" id="fyBackdropLabel">Obsidian OLED</span>
+          </div>
+          <div class="quick-theme-row" id="fyQuickThemes"></div>
+
+          <!-- Inline Photo sliders shown when photo active -->
+          <div id="fyPhotoInline" class="hidden" style="display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border-subtle);">
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label"><span>Darken</span><span class="field-value" id="fyDimVal">50%</span></div>
+                <input type="range" id="fyDimSlider" min="0" max="85" value="50">
+              </div>
+              <div class="field">
+                <div class="field-label"><span>Blur</span><span class="field-value" id="fyBlurVal">8px</span></div>
+                <input type="range" id="fyBlurSlider" min="0" max="24" value="8">
+              </div>
+            </div>
+            <button type="button" class="btn-danger-mini" id="btnRemovePhotoFY" style="align-self:flex-start;">Remove Photo</button>
+          </div>
+        </div>
+
+        <!-- Card 4: Clock Alignment -->
+        <div class="calm-card">
+          <div class="field">
+            <div class="field-label">
+              <span>Clock Alignment (Y-Offset)</span>
+              <span class="field-value" id="fyYOffsetVal">+5%</span>
+            </div>
+            <input type="range" id="fyYOffsetSlider" min="-18" max="22" step="0.5" value="5">
+          </div>
+        </div>
+
+        <button type="button" class="open-studio-btn" id="btnGoFullStudio">
+          Open Full Studio (Fonts, Colors, Grain, Safe-Zones) →
+        </button>
+      </div>
+
+      <!-- ====================================================
+           VIEW B: 🎛️ FULL STUDIO (4 Crisp Sub-Tabs)
+           ==================================================== -->
+      <div class="deck-body hidden" id="deckStudio">
+
+        <!-- SUB-TAB 1: Mode & Insight -->
+        <div id="subtabMode" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="calm-card">
+            <div class="section-header">
+              <span class="section-title">Time Mode</span>
+              <span class="section-meta" id="modeMeta">365 Days</span>
+            </div>
+            <div class="mode-switcher">
+              <button type="button" class="mode-btn active" data-mode="year">Year Progress</button>
+              <button type="button" class="mode-btn" data-mode="countdown">Countdown</button>
+              <button type="button" class="mode-btn" data-mode="life">Life in Weeks</button>
+            </div>
+          </div>
+
+          <div class="calm-card" id="stYearSection">
+            <div class="section-header">
+              <span class="section-title">Year Settings</span>
+              <span class="section-meta" id="yearStatsMeta">Day 353 / 365</span>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="yearSelect">Year</label>
+                <select id="yearSelect">
+                  <option value="2025">2025 (365 days)</option>
+                  <option value="2026" selected>2026 (365 days)</option>
+                  <option value="2027">2027 (365 days)</option>
+                  <option value="2028">2028 (366 · Leap)</option>
+                  <option value="2029">2029 (365 days)</option>
+                  <option value="2030">2030 (365 days)</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="field-label">Matrix Layout</span>
+                <div class="chip-grid-2">
+                  <button type="button" class="chip-btn active" data-year-layout="balanced">Balanced</button>
+                  <button type="button" class="chip-btn" data-year-layout="months">12 Months</button>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <span>Preview Day (Reel Time-Lapse)</span>
+                <span class="field-value" id="yearDayValue">Today</span>
+              </div>
+              <div class="animate-row">
+                <input type="range" id="yearDaySlider" min="1" max="365" value="353">
+                <button type="button" class="btn-animate" id="btnAnimateYear">
+                  <span id="animateIcon">▶</span>
+                  <span id="animateText">Play</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calm-card hidden" id="stCdSection">
+            <div class="section-header">
+              <span class="section-title">Target Countdown</span>
+              <button type="button" class="btn-animate" id="btnAnimateCountdown">
+                <span id="animateCdIcon">▶</span>
+                <span id="animateCdText">Play</span>
+              </button>
+            </div>
+            <div class="field">
+              <label class="field-label" for="goalTitle">Goal Title</label>
+              <input type="text" id="goalTitle" value="MONK MODE" maxlength="28" placeholder="e.g. MARATHON, LAUNCH">
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="cdStartDate">Start Date</label>
+                <input type="date" id="cdStartDate">
+              </div>
+              <div class="field">
+                <label class="field-label" for="cdTargetDate">Target Date</label>
+                <input type="date" id="cdTargetDate">
+              </div>
+            </div>
+            <div class="pill-row">
+              <button type="button" class="chip-btn" data-cd-preset="30">30 Days</button>
+              <button type="button" class="chip-btn" data-cd-preset="75">75 Hard</button>
+              <button type="button" class="chip-btn" data-cd-preset="90">90 Days</button>
+              <button type="button" class="chip-btn" data-cd-preset="180">6 Months</button>
+              <button type="button" class="chip-btn" data-cd-preset="365">1 Year</button>
+            </div>
+            <div class="mini-stats">
+              <div class="mini-stat"><span class="mini-stat-num" id="cdStatTotal">90</span><span class="mini-stat-label">Total</span></div>
+              <div class="mini-stat"><span class="mini-stat-num" id="cdStatPassed">0</span><span class="mini-stat-label">Done</span></div>
+              <div class="mini-stat"><span class="mini-stat-num" id="cdStatLeft">90</span><span class="mini-stat-label">Left</span></div>
+            </div>
+          </div>
+
+          <div class="calm-card hidden" id="stLifeSection">
+            <div class="section-header">
+              <span class="section-title">Life in Weeks</span>
+              <span class="section-meta">Memento Mori</span>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="birthDate">Birth Date</label>
+                <input type="date" id="birthDate" value="2000-06-15">
+              </div>
+              <div class="field">
+                <label class="field-label" for="lifeExpectancy">Expectancy</label>
+                <select id="lifeExpectancy">
+                  <option value="75">75 Years</option>
+                  <option value="80" selected>80 Years</option>
+                  <option value="85">85 Years</option>
+                  <option value="90">90 Years</option>
+                </select>
+              </div>
+            </div>
+            <div class="switch-row">
+              <span>Age Axis Labels (10, 20, 30...)</span>
+              <button type="button" class="switch-btn active" id="toggleAgeLabels" role="switch" aria-checked="true"></button>
+            </div>
+            <div class="mini-stats">
+              <div class="mini-stat"><span class="mini-stat-num" id="lifeStatLived">0</span><span class="mini-stat-label">Lived</span></div>
+              <div class="mini-stat"><span class="mini-stat-num" id="lifeStatLeft">0</span><span class="mini-stat-label">Left</span></div>
+              <div class="mini-stat"><span class="mini-stat-num" id="lifeStatPct">0%</span><span class="mini-stat-label">Elapsed</span></div>
+            </div>
+          </div>
+
+          <div class="calm-card">
+            <div class="section-header">
+              <span class="section-title">Smart Time Perspective</span>
+              <span class="section-meta" id="stInsightCount">1 / 6</span>
+            </div>
+            <div class="insight-box">
+              <p class="insight-quote" id="stInsightQuote">""</p>
+              <div class="insight-controls">
+                <button type="button" class="btn-mini" id="btnNextInsightST">↻ Next Perspective</button>
+                <label class="mini-switch-inline">
+                  <span>Show on Canvas</span>
+                  <button type="button" class="switch-btn active" id="toggleInsightST" role="switch" aria-checked="true"></button>
+                </label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="mantraInput">Custom Quote Override (Optional)</label>
+              <input type="text" id="mantraInput" maxlength="72" placeholder="Leave blank to use smart insight above">
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: Concept & Style -->
+        <div id="subtabConcept" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="calm-card">
+            <div class="section-header">
+              <span class="section-title">Visual Concept</span>
+              <span class="section-meta" id="stConceptLabel">Dot Matrix</span>
+            </div>
+            <div class="concept-grid" id="stConceptGrid"></div>
+          </div>
+
+          <div class="calm-card" id="dotShapeCard">
+            <span class="section-title">Dot Shape</span>
+            <div class="chip-grid-4">
+              <button type="button" class="chip-btn active" data-dot-shape="circle">Circle</button>
+              <button type="button" class="chip-btn" data-dot-shape="squircle">Squircle</button>
+              <button type="button" class="chip-btn" data-dot-shape="pill">Pill</button>
+              <button type="button" class="chip-btn" data-dot-shape="diamond">Diamond</button>
+            </div>
+          </div>
+
+          <div class="calm-card">
+            <div class="field">
+              <label class="field-label" for="fontSelect">Typography</label>
+              <select id="fontSelect">
+                <option value="Inter">Inter (Clean Sans)</option>
+                <option value="JetBrains Mono">JetBrains Mono (Tech)</option>
+                <option value="Space Grotesk">Space Grotesk (Geometric)</option>
+                <option value="Instrument Serif">Instrument Serif (Editorial)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="captionSelect">Stats Caption</label>
+              <select id="captionSelect">
+                <option value="minimal" selected>Minimal Stats (2026 · 96.7% · 12D LEFT)</option>
+                <option value="days">Days / Weeks Only</option>
+                <option value="percent">Percentage Only</option>
+                <option value="hidden">Hidden (Pure Design)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: Backdrop (Gallery Photo + Themes) -->
+        <div id="subtabBackdrop" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="calm-card">
+            <div class="section-header">
+              <span class="section-title">Gallery Photo Background</span>
+              <button type="button" class="btn-danger-mini hidden" id="btnRemovePhotoST">Remove</button>
+            </div>
+            <div class="photo-dropzone" id="photoDropzone">
+              <div class="photo-drop-info">
+                <span class="photo-drop-title" id="photoStatusTitle">Use your own photo</span>
+                <span class="photo-drop-sub" id="photoStatusSub">Processed locally · Zero upload</span>
+              </div>
+              <button type="button" class="btn-mini" id="btnUploadPhotoST">Upload Photo</button>
+            </div>
+            <div id="stPhotoControls" class="hidden" style="display:flex;flex-direction:column;gap:10px;padding-top:4px;">
+              <div class="field-grid">
+                <div class="field">
+                  <div class="field-label"><span>Dim Scrim</span><span class="field-value" id="dimVal">50%</span></div>
+                  <input type="range" id="dimSlider" min="0" max="85" value="50">
+                </div>
+                <div class="field">
+                  <div class="field-label"><span>Frosted Blur</span><span class="field-value" id="blurVal">8px</span></div>
+                  <input type="range" id="blurSlider" min="0" max="24" value="8">
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <div class="field-label"><span>Photo Zoom</span><span class="field-value" id="zoomVal">100%</span></div>
+                  <input type="range" id="zoomSlider" min="100" max="160" value="100">
+                </div>
+                <div class="field">
+                  <div class="field-label"><span>Photo Pan Y</span><span class="field-value" id="panYVal">0%</span></div>
+                  <input type="range" id="panYSlider" min="-50" max="50" value="0">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="calm-card">
+            <div class="section-header">
+              <span class="section-title">Curated Mesh Themes</span>
+              <span class="section-meta" id="activeThemeName">Obsidian OLED</span>
+            </div>
+            <div class="theme-grid" id="themeGrid"></div>
+          </div>
+
+          <div class="calm-card">
+            <div class="field">
+              <span class="field-label">Accent Color</span>
+              <div class="color-controls" id="accentSwatches">
+                <label class="color-picker-wrap">
+                  <input type="color" id="accentPicker" value="#10b981">
+                  <span id="accentHex">#10B981</span>
+                </label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label">Color Distribution</span>
+              <div class="chip-grid-2">
+                <button type="button" class="chip-btn active" data-color-mode="mono">Monochrome + Today</button>
+                <button type="button" class="chip-btn" data-color-mode="accent">Full Accent Passed</button>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <span class="field-label">Base Color</span>
+                <label class="color-picker-wrap" style="width:100%;border-radius:10px;padding:6px 10px;">
+                  <input type="color" id="baseBgPicker" value="#000000">
+                  <span id="baseBgHex">#000000</span>
+                </label>
+              </div>
+              <div class="field">
+                <div class="field-label"><span>Mesh Glow</span><span class="field-value" id="meshVal">0%</span></div>
+                <input type="range" id="meshSlider" min="0" max="100" value="0">
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label"><span>Film Grain</span><span class="field-value" id="grainVal">4%</span></div>
+              <input type="range" id="grainSlider" min="0" max="35" value="4">
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: Device & Layout -->
+        <div id="subtabDevice" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="calm-card">
+            <span class="section-title">Operating System Mockup</span>
+            <div class="chip-grid-2">
+              <button type="button" class="chip-btn active" data-os="ios">iPhone (iOS)</button>
+              <button type="button" class="chip-btn" data-os="android">Android</button>
+            </div>
+            <div class="field">
+              <label class="field-label" for="deviceSelect">Device Resolution</label>
+              <select id="deviceSelect"></select>
+            </div>
+            <div class="field-grid hidden" id="customResWrap">
+              <div class="field">
+                <label class="field-label" for="customW">Width (px)</label>
+                <input type="number" id="customW" min="500" max="3000" value="1179">
+              </div>
+              <div class="field">
+                <label class="field-label" for="customH">Height (px)</label>
+                <input type="number" id="customH" min="500" max="3500" value="2556">
+              </div>
+            </div>
+          </div>
+
+          <div class="calm-card">
+            <span class="section-title">Safe-Zone Positioning</span>
+            <div class="field">
+              <div class="field-label"><span>Vertical Position (Y-Offset)</span><span class="field-value" id="yOffsetVal">+5%</span></div>
+              <input type="range" id="yOffsetSlider" min="-18" max="22" step="0.5" value="5">
+            </div>
+            <div class="field">
+              <div class="field-label"><span>Scale / Width</span><span class="field-value" id="gridWidthVal">74%</span></div>
+              <input type="range" id="gridWidthSlider" min="55" max="88" step="1" value="74">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sticky Export Bar -->
+      <div class="export-bar">
+        <div class="export-actions">
+          <button type="button" class="btn-primary" id="btnDownload">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download HD PNG</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btnMobileSave">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+            <span>Mobile Save</span>
+          </button>
+        </div>
+        <div class="export-footnote">
+          <span>Zero watermark · 100% private</span>
+          <span id="downloadCountMeta">Ready to export</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ============================================================
+       First-Visit Guided Personalization Wizard
+       ============================================================ -->
+  <div class="wizard-backdrop" id="wizardOverlay" role="dialog" aria-modal="true" aria-label="Personalize your LockGrid wallpaper">
+    <div class="wizard-card">
+      <div class="wizard-top">
+        <div class="wizard-progress">
+          <span class="wiz-dot active" id="wizDot1"></span>
+          <span class="wiz-dot" id="wizDot2"></span>
+          <span class="wiz-dot" id="wizDot3"></span>
+          <span class="wiz-step-label" id="wizStepLabel">1 / 3</span>
+        </div>
+        <button type="button" class="wiz-skip" id="btnWizardSkip">Skip to Full Studio →</button>
+      </div>
+
+      <!-- Step 1: OS & Model -->
+      <div id="wizStep1">
+        <h2 class="wiz-heading">Which phone is on your desk?</h2>
+        <p class="wiz-sub">We’ll match your lock screen frame, clock safe-zone, and exact native resolution.</p>
+
+        <div class="wiz-os-grid">
+          <button type="button" class="wiz-os-card active" data-wiz-os="ios">
+            <svg width="42" height="64" viewBox="0 0 42 64" fill="none">
+              <rect x="2" y="2" width="38" height="60" rx="10" stroke="currentColor" stroke-width="2.2"/>
+              <rect x="14" y="6.5" width="14" height="3.8" rx="1.9" fill="currentColor"/>
+              <line x1="14" y1="56" x2="28" y2="56" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            <span class="wiz-os-title">iPhone (iOS)</span>
+            <span class="wiz-os-desc">Dynamic Island &amp; iOS widgets</span>
+          </button>
+
+          <button type="button" class="wiz-os-card" data-wiz-os="android">
+            <svg width="42" height="64" viewBox="0 0 42 64" fill="none">
+              <rect x="2" y="2" width="38" height="60" rx="6" stroke="currentColor" stroke-width="2.2"/>
+              <circle cx="21" cy="8" r="2.2" fill="currentColor"/>
+              <line x1="15" y1="56" x2="27" y2="56" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            <span class="wiz-os-title">Android</span>
+            <span class="wiz-os-desc">Galaxy, Pixel, OnePlus &amp; more</span>
+          </button>
+        </div>
+
+        <div class="field" style="margin-top:16px;">
+          <label class="field-label" for="wizModelSelect">Screen Model</label>
+          <select id="wizModelSelect"></select>
+        </div>
+      </div>
+
+      <!-- Step 2: Chapter / Mode -->
+      <div id="wizStep2" class="hidden">
+        <h2 class="wiz-heading">What time chapter are you tracking?</h2>
+        <p class="wiz-sub">Pick one focus — we’ll generate tailored English time perspectives around it.</p>
+
+        <div class="wiz-chapter-list">
+          <button type="button" class="wiz-chapter-card active" data-wiz-mode="year">
+            <div class="wiz-chap-icon">📅</div>
+            <div>
+              <div class="wiz-chap-title">This Year</div>
+              <div class="wiz-chap-desc">See what remains of the year at every unlock.</div>
+            </div>
+          </button>
+          <button type="button" class="wiz-chapter-card" data-wiz-mode="countdown">
+            <div class="wiz-chap-icon">🎯</div>
+            <div>
+              <div class="wiz-chap-title">A Target Date</div>
+              <div class="wiz-chap-desc">Exam, physique, launch, trip — lock in on one goal.</div>
+            </div>
+          </button>
+          <button type="button" class="wiz-chapter-card" data-wiz-mode="life">
+            <div class="wiz-chap-icon">⏳</div>
+            <div>
+              <div class="wiz-chap-title">My Entire Life</div>
+              <div class="wiz-chap-desc">Memento Mori — every week of your life on one screen.</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Inline Countdown Setup -->
+        <div class="wiz-inline-panel hidden" id="wizCountdownInputs">
+          <input type="text" id="wizGoalTitle" maxlength="28" value="MONK MODE" placeholder="Goal title (e.g. MARATHON)">
+          <div class="field-grid">
+            <div class="field">
+              <label class="field-label" for="wizCdTarget">Target Date</label>
+              <input type="date" id="wizCdTarget">
+            </div>
+            <div class="field">
+              <span class="field-label">Quick Preset</span>
+              <div class="pill-row">
+                <button type="button" class="chip-btn" data-wiz-cd="30">30d</button>
+                <button type="button" class="chip-btn" data-wiz-cd="75">75 Hard</button>
+                <button type="button" class="chip-btn" data-wiz-cd="90">90d</button>
+                <button type="button" class="chip-btn" data-wiz-cd="180">6m</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Life Setup -->
+        <div class="wiz-inline-panel hidden" id="wizLifeInputs">
+          <div class="field-grid">
+            <div class="field">
+              <label class="field-label" for="wizBirthDate">Your Birth Date</label>
+              <input type="date" id="wizBirthDate" value="2000-06-15">
+            </div>
+            <div class="field">
+              <label class="field-label" for="wizExpectancy">Life Expectancy</label>
+              <select id="wizExpectancy">
+                <option value="75">75 Years</option>
+                <option value="80" selected>80 Years</option>
+                <option value="85">85 Years</option>
+                <option value="90">90 Years</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Concept & Backdrop -->
+      <div id="wizStep3" class="hidden">
+        <h2 class="wiz-heading">Pick your visual signature</h2>
+        <p class="wiz-sub">Choose a visual concept and backdrop vibe — you can always fine-tune later.</p>
+
+        <div class="field" style="margin-top:14px;">
+          <span class="field-label">Visual Concept</span>
+          <div class="concept-grid" id="wizConceptGrid"></div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <span class="field-label">Backdrop Vibe</span>
+          <div class="wiz-vibe-grid">
+            <button type="button" class="wiz-vibe-btn active" data-wiz-vibe="obsidian">
+              <span class="wiz-vibe-swatch" style="background:#000;"></span>
+              <span>Pure OLED Black</span>
+            </button>
+            <button type="button" class="wiz-vibe-btn" data-wiz-vibe="aurora">
+              <span class="wiz-vibe-swatch" style="background:radial-gradient(circle at 30% 30%,#38bdf8,#1e1b4b 70%,#060913);"></span>
+              <span>Midnight Aurora</span>
+            </button>
+            <button type="button" class="wiz-vibe-btn" data-wiz-vibe="sandstone">
+              <span class="wiz-vibe-swatch" style="background:#f5f0e6;border-color:rgba(0,0,0,0.2);"></span>
+              <span>Editorial Light</span>
+            </button>
+            <button type="button" class="wiz-vibe-btn" id="btnWizUploadPhoto">
+              <span class="wiz-vibe-swatch" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.4);">📷</span>
+              <span id="wizPhotoLabel">Upload Photo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-footer">
+        <button type="button" class="btn-ghost" id="btnWizBack" style="visibility:hidden;">← Back</button>
+        <button type="button" class="btn-primary emerald" id="btnWizNext">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guide Modal -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="guideTitle">How to Save &amp; Auto-Update</h3>
+        <button type="button" class="modal-close" data-close-modal="guideModal">&times;</button>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">1</div>
+        <div class="guide-body">
+          <h4>Inside Instagram or TikTok?</h4>
+          <p>Tap <strong>Mobile Save</strong>, press &amp; hold the wallpaper image, and pick <strong>Save to Photos</strong>.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">2</div>
+        <div class="guide-body">
+          <h4>Private Gallery Photos</h4>
+          <p>When you upload a photo from your gallery, it stays strictly inside your browser memory and is never sent to any server.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">3</div>
+        <div class="guide-body">
+          <h4>Clean Clock Alignment</h4>
+          <p>Switch between <strong>iOS</strong> and <strong>Android</strong> mockups to check safe zones. The phone frame and clock are never baked into the exported PNG.</p>
+        </div>
+      </div>
+      <div class="guide-step" style="margin-bottom:0;">
+        <div class="guide-num">4</div>
+        <div class="guide-body">
+          <h4>Daily Auto-Update (iOS Shortcuts)</h4>
+          <p>Create an automation at <strong>00:01 AM</strong> running <em>Set Wallpaper Photo</em> (disable Crop to Subject &amp; Show Preview).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Save Modal -->
+  <div class="modal-backdrop" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+    <div class="modal-card" style="max-width:390px;">
+      <div class="modal-head">
+        <h3 class="modal-title" id="saveModalTitle">Save to Photos</h3>
+        <button type="button" class="modal-close" data-close-modal="saveModal">&times;</button>
+      </div>
+      <img id="savePreviewImg" class="save-preview-img" alt="Generated wallpaper">
+      <p class="save-tip"><strong>Press &amp; hold</strong> the image above and choose <strong>Save to Photos</strong> (iOS) or <strong>Download Image</strong> (Android).</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // 1. Constants: Devices, Concepts, Themes
+      // ============================================================
+      const DEVICES = [
+        // iOS
+        { id: 'ip16pm', os: 'ios', label: 'iPhone 16 Pro Max', w: 1320, h: 2868 },
+        { id: 'ip16p', os: 'ios', label: 'iPhone 16 Pro', w: 1206, h: 2622 },
+        { id: 'ip15pm', os: 'ios', label: 'iPhone 16 Plus / 15 Pro Max / 14 Pro Max', w: 1290, h: 2796 },
+        { id: 'ip15p', os: 'ios', label: 'iPhone 16 / 15 Pro / 15 / 14 Pro', w: 1179, h: 2556 },
+        { id: 'ip14', os: 'ios', label: 'iPhone 14 / 13 / 12 / Pro', w: 1170, h: 2532 },
+        { id: 'ip13m', os: 'ios', label: 'iPhone 13 mini / 12 mini', w: 1080, h: 2340 },
+        { id: 'ip11', os: 'ios', label: 'iPhone 11 / XR', w: 828, h: 1792 },
+        { id: 'ipse', os: 'ios', label: 'iPhone SE (3rd / 2nd Gen)', w: 750, h: 1334 },
+        // Android
+        { id: 's24u', os: 'android', label: 'Samsung Galaxy S25 / S24 / S23 Ultra (QHD+)', w: 1440, h: 3120 },
+        { id: 's24', os: 'android', label: 'Samsung Galaxy S24 / S23 / A-Series (FHD+)', w: 1080, h: 2340 },
+        { id: 'px9xl', os: 'android', label: 'Google Pixel 9 Pro XL / 8 Pro', w: 1344, h: 2992 },
+        { id: 'px9', os: 'android', label: 'Google Pixel 9 / 8 / 7a', w: 1080, h: 2400 },
+        { id: 'andqhd', os: 'android', label: 'Xiaomi / OnePlus / Oppo Flagship (QHD+ 20:9)', w: 1440, h: 3200 },
+        { id: 'andfhd', os: 'android', label: 'Android Standard 20:9 (FHD+)', w: 1080, h: 2400 },
+        { id: 'xperia', os: 'android', label: 'Sony Xperia / Tall 21:9', w: 1096, h: 2560 },
+        { id: 'andhd', os: 'android', label: 'Android Compact / HD+ (720p)', w: 720, h: 1600 }
+      ];
+
+      const CONCEPTS = [
+        {
+          id: 'matrix',
+          label: 'Matrix',
+          fullName: 'Dot Matrix',
+          svg: `<svg viewBox="0 0 24 24" stroke="none"><circle cx="6" cy="6" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.6" fill="#10b981"/><circle cx="18" cy="12" r="2.2" opacity=".35"/><circle cx="6" cy="18" r="2.2" opacity=".35"/><circle cx="12" cy="18" r="2.2" opacity=".35"/><circle cx="18" cy="18" r="2.2" opacity=".35"/></svg>`
+        },
+        {
+          id: 'tally',
+          label: 'Tally',
+          fullName: 'Tally Streaks',
+          svg: `<svg viewBox="0 0 24 24" stroke="none"><rect x="3" y="5" width="2" height="14" rx="1"/><rect x="7.5" y="5" width="2" height="14" rx="1"/><rect x="12" y="3" width="2.2" height="18" rx="1.1" fill="#10b981"/><rect x="16.5" y="8" width="2" height="8" rx="1" opacity=".35"/><rect x="20" y="8" width="1.8" height="8" rx="0.9" opacity=".35"/></svg>`
+        },
+        {
+          id: 'poster',
+          label: 'Poster',
+          fullName: 'Swiss Poster',
+          svg: `<svg viewBox="0 0 24 24" stroke="none"><text x="12" y="13" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="11">12</text><rect x="3" y="16.5" width="12" height="2.4" rx="1.2"/><rect x="16" y="16.5" width="5" height="2.4" rx="1.2" opacity=".3"/></svg>`
+        },
+        {
+          id: 'ring',
+          label: 'Ring',
+          fullName: 'Chrono Ring',
+          svg: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8" stroke-opacity=".28"/><path d="M12 4a8 8 0 1 1-7.4 11" stroke-linecap="round"/><circle cx="12" cy="4" r="1.8" fill="#10b981" stroke="none"/></svg>`
+        },
+        {
+          id: 'blocks',
+          label: 'Blocks',
+          fullName: 'Chapter Blocks',
+          svg: `<svg viewBox="0 0 24 24" stroke="none"><rect x="3" y="4" width="8" height="6.5" rx="1.8"/><rect x="13" y="4" width="8" height="6.5" rx="1.8" opacity=".6"/><rect x="3" y="13" width="8" height="6.5" rx="1.8" fill="#10b981"/><rect x="13" y="13" width="8" height="6.5" rx="1.8" opacity=".28"/></svg>`
+        }
+      ];
+
+      const THEMES = [
+        { id: 'obsidian', name: 'Obsidian OLED', sub: 'True Black', isLight: false, base: '#000000', mesh: ['#111827', '#064e3b', '#18181b'], meshDefault: 0, grainDefault: 4, past: '#f4f4f5', accent: '#10b981' },
+        { id: 'aurora', name: 'Midnight Aurora', sub: 'Indigo + Sky', isLight: false, base: '#060913', mesh: ['#1e1b4b', '#0f3460', '#0c4a6e'], meshDefault: 72, grainDefault: 10, past: '#e2e8f0', accent: '#38bdf8' },
+        { id: 'matcha', name: 'Matcha Noir', sub: 'Deep Forest', isLight: false, base: '#070d0a', mesh: ['#0f291e', '#1a3a2a', '#14532d'], meshDefault: 68, grainDefault: 9, past: '#d1fae5', accent: '#34d399' },
+        { id: 'ember', name: 'Ember Studio', sub: 'Espresso + Amber', isLight: false, base: '#0c0806', mesh: ['#2e150b', '#451a03', '#7c2d12'], meshDefault: 65, grainDefault: 11, past: '#ffedd5', accent: '#fb923c' },
+        { id: 'cyber', name: 'Cyber Violet', sub: 'Violet + Rose', isLight: false, base: '#080510', mesh: ['#2e1065', '#4c0519', '#3b0764'], meshDefault: 74, grainDefault: 10, past: '#f3e8ff', accent: '#c084fc' },
+        { id: 'titanium', name: 'Titanium Matte', sub: 'Brushed Metal', isLight: false, base: '#121316', mesh: ['#27272a', '#18181b', '#3f3f46'], meshDefault: 58, grainDefault: 12, past: '#e4e4e7', accent: '#f43f5e' },
+        { id: 'nordic', name: 'Nordic Frost', sub: 'Light Airy', isLight: true, base: '#f1f5f9', mesh: ['#e0e7ff', '#bae6fd', '#dbeafe'], meshDefault: 75, grainDefault: 8, past: '#0f172a', accent: '#2563eb' },
+        { id: 'sandstone', name: 'Sandstone', sub: 'Light Paper', isLight: true, base: '#f5f0e6', mesh: ['#e7dec8', '#efe5d5', '#e4d5b7'], meshDefault: 70, grainDefault: 14, past: '#1c1917', accent: '#d97706' }
+      ];
+
+      const ACCENT_PRESETS = ['#10b981', '#38bdf8', '#fb923c', '#f43f5e', '#c084fc', '#eab308', '#2563eb', '#f4f4f5'];
+      const MONTH_LETTERS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+      const MONTH_SHORT = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+      // ============================================================
+      // 2. Date & Color Utilities (Local-Noon Safe)
+      // ============================================================
+      function getTodayLocal() {
+        const n = new Date();
+        return new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12, 0, 0);
+      }
+
+      function parseDateLocal(iso) {
+        if (!iso || typeof iso !== 'string') return getTodayLocal();
+        const p = iso.split('-').map(Number);
+        if (p.length !== 3 || p.some(isNaN)) return getTodayLocal();
+        return new Date(p[0], p[1] - 1, p[2], 12, 0, 0);
+      }
+
+      function formatDateISO(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function addDays(d, days) {
+        const c = new Date(d.getTime());
+        c.setDate(c.getDate() + days);
+        return c;
+      }
+
+      function diffDays(a, b) {
+        return Math.round((b.getTime() - a.getTime()) / 86400000);
+      }
+
+      function isLeapYear(y) {
+        return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      }
+
+      function daysInYear(y) {
+        return isLeapYear(y) ? 366 : 365;
+      }
+
+      function dayOfYear(d) {
+        return diffDays(new Date(d.getFullYear(), 0, 1, 12, 0, 0), d) + 1;
+      }
+
+      function countWeekdaysBetween(startDate, endDate, targetDays) {
+        let count = 0;
+        const cur = new Date(startDate.getTime());
+        cur.setDate(cur.getDate() + 1);
+        let guard = 0;
+        while (cur <= endDate && guard < 1500) {
+          if (targetDays.includes(cur.getDay())) count++;
+          cur.setDate(cur.getDate() + 1);
+          guard++;
+        }
+        return count;
+      }
+
+      function hexToRgb(hex) {
+        const clean = (hex || '#10b981').replace('#', '');
+        const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+        const num = parseInt(full, 16);
+        if (isNaN(num)) return { r: 16, g: 185, b: 129 };
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      }
+
+      function isLightColor(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62;
+      }
+
+      // ============================================================
+      // 3. State
+      // ============================================================
+      const today = getTodayLocal();
+      const state = {
+        // Workspace & Onboarding
+        deckTab: 'foryou', // 'foryou' | 'studio'
+        studioSubtab: 'mode', // 'mode' | 'concept' | 'backdrop' | 'device'
+        wizardStep: 1,
+        // Device & OS
+        os: 'ios', // 'ios' | 'android'
+        deviceId: 'ip15p',
+        deviceWidth: 1179,
+        deviceHeight: 2556,
+        // Mode & Data
+        mode: 'year', // 'year' | 'countdown' | 'life'
+        year: today.getFullYear(),
+        yearLayout: 'balanced',
+        previewDayOverride: dayOfYear(today),
+        goalTitle: 'MONK MODE',
+        cdStart: formatDateISO(addDays(today, -18)),
+        cdTarget: formatDateISO(addDays(today, 72)),
+        cdPreviewProgress: null,
+        birthDate: '2000-06-15',
+        lifeExpectancy: 80,
+        showAgeLabels: true,
+        // Concept & Style
+        concept: 'matrix', // 'matrix' | 'tally' | 'poster' | 'ring' | 'blocks'
+        dotShape: 'circle',
+        fontFamily: 'Inter',
+        captionStyle: 'minimal',
+        // Backdrop
+        themeId: 'obsidian',
+        baseBg: '#000000',
+        accent: '#10b981',
+        colorMode: 'mono',
+        meshIntensity: 0,
+        grainAmount: 4,
+        // Photo Background
+        photoActive: false,
+        photoName: '',
+        photoDim: 50,
+        photoBlur: 8,
+        photoZoom: 100,
+        photoPanY: 0,
+        // Insights & Mantra
+        insightIndex: 0,
+        showInsightOnCanvas: true,
+        customMantra: '',
+        // Safe-Zone
+        yOffset: 5,
+        gridWidthPct: 74,
+        // Preview UI
+        showLockUI: true,
+        showWidgets: false,
+        useLiveClock: false,
+        downloadsCount: 0
+      };
+
+      // Photo Image & Pre-Buffered Cache
+      let photoImg = null;
+      const photoBufferCanvas = document.createElement('canvas');
+      const photoBufferCtx = photoBufferCanvas.getContext('2d');
+      let photoBufferDirty = true;
+
+      // Grain Cache
+      const grainCanvas = document.createElement('canvas');
+      grainCanvas.width = 160;
+      grainCanvas.height = 160;
+      (function buildGrain() {
+        const gCtx = grainCanvas.getContext('2d');
+        const img = gCtx.createImageData(160, 160);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = Math.floor(Math.random() * 256);
+          img.data[i] = v;
+          img.data[i + 1] = v;
+          img.data[i + 2] = v;
+          img.data[i + 3] = 255;
+        }
+        gCtx.putImageData(img, 0, 0);
+      })();
+      let grainPattern = null;
+
+      // DOM refs
+      const canvas = document.getElementById('wallpaperCanvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const phoneFrame = document.getElementById('phoneFrame');
+      const lockOverlay = document.getElementById('lockOverlay');
+      const overlayIOS = document.getElementById('overlayIOS');
+      const overlayAndroid = document.getElementById('overlayAndroid');
+      const resolutionBadge = document.getElementById('resolutionBadge');
+      const toastEl = document.getElementById('toast');
+
+      let animFrameId = null;
+      let isAnimating = false;
+      let currentInsights = [];
+
+      // ============================================================
+      // 4. Smart English Time Perspective Engine
+      // ============================================================
+      function computeModeData() {
+        if (state.mode === 'year') {
+          const total = daysInYear(state.year);
+          const current = Math.max(1, Math.min(total, Math.round(state.previewDayOverride)));
+          const left = total - current;
+          const pct = (current / total) * 100;
+          const activeDate = addDays(new Date(state.year, 0, 1, 12, 0, 0), current - 1);
+          const endDate = new Date(state.year, 11, 31, 12, 0, 0);
+          return {
+            title: String(state.year),
+            kicker: `${state.year} PROGRESS`,
+            total,
+            currentIndex: current - 1,
+            passedCount: current,
+            leftCount: left,
+            pct,
+            unitShort: 'D',
+            unitWord: 'DAYS',
+            activeDate,
+            endDate
+          };
+        }
+
+        if (state.mode === 'countdown') {
+          const start = parseDateLocal(state.cdStart);
+          const target = parseDateLocal(state.cdTarget);
+          const total = Math.max(1, diffDays(start, target));
+          const passed = state.cdPreviewProgress !== null
+            ? Math.max(0, Math.min(total, Math.round(total * state.cdPreviewProgress)))
+            : Math.max(0, Math.min(total, diffDays(start, getTodayLocal())));
+          const left = Math.max(0, total - passed);
+          const pct = (passed / total) * 100;
+          const title = (state.goalTitle || 'TARGET').trim().toUpperCase();
+          return {
+            title,
+            kicker: title,
+            total,
+            currentIndex: passed === 0 ? 0 : Math.min(total - 1, passed - 1),
+            passedCount: passed,
+            leftCount: left,
+            pct,
+            unitShort: 'D',
+            unitWord: 'DAYS',
+            activeDate: addDays(start, passed),
+            endDate: target
+          };
+        }
+
+        // Life in Weeks
+        const birth = parseDateLocal(state.birthDate);
+        const now = getTodayLocal();
+        const totalYears = state.lifeExpectancy;
+        const totalWeeks = totalYears * 52;
+        const livedDays = Math.max(0, diffDays(birth, now));
+        const livedWeeks = Math.max(0, Math.min(totalWeeks, Math.floor(livedDays / 7)));
+        const leftWeeks = Math.max(0, totalWeeks - livedWeeks);
+        const pct = (livedWeeks / totalWeeks) * 100;
+        return {
+          title: 'LIFE IN WEEKS',
+          kicker: 'MEMENTO MORI',
+          total: totalWeeks,
+          totalYears,
+          currentIndex: Math.max(0, Math.min(totalWeeks - 1, livedWeeks - 1)),
+          passedCount: livedWeeks,
+          leftCount: leftWeeks,
+          pct,
+          unitShort: 'W',
+          unitWord: 'WEEKS',
+          livedDays
+        };
+      }
+
+      function generateTimeInsights(data) {
+        const list = [];
+
+        if (state.mode === 'life') {
+          const leftW = data.leftCount;
+          const summersLeft = Math.max(1, Math.round(leftW / 52));
+          const moonsLeft = Math.max(1, Math.round((leftW * 7) / 29.53));
+          const booksLeft = summersLeft * 12;
+          list.push(`Roughly ${summersLeft} summers left to feel the sun on your face.`);
+          list.push(`${leftW.toLocaleString()} Saturday mornings remain. Protect your peace.`);
+          list.push(`About ${moonsLeft.toLocaleString()} full moons remain in your sky.`);
+          list.push(`You have already lived ${data.livedDays.toLocaleString()} days — write a bold chapter.`);
+          list.push(`At 12 books a year, you have ~${booksLeft.toLocaleString()} books left to choose wisely.`);
+          list.push(`${(100 - data.pct).toFixed(1)}% of your timeline is still completely unwritten.`);
+          return list;
+        }
+
+        const left = data.leftCount;
+        const endLabel = state.mode === 'year' ? String(state.year + 1) : (state.goalTitle || 'your goal');
+        const wakingHours = (left * 16).toLocaleString();
+        const focusHours = Math.max(1, Math.round(left * 1.5)).toLocaleString();
+        const weekendsLeft = countWeekdaysBetween(data.activeDate, data.endDate, [6]);
+        const mondaysLeft = countWeekdaysBetween(data.activeDate, data.endDate, [1]);
+        const moons = left / 29.53;
+
+        if (left === 0) {
+          list.push('Final day. Leave nothing unfinished.');
+          list.push('Zero days remaining — finish proud.');
+        } else if (left === 1) {
+          list.push('24 hours left. Make the last page memorable.');
+          list.push('One sunrise remains before the next chapter.');
+        } else if (left <= 7) {
+          list.push(`Final lap — just ${left * 24} hours on the clock.`);
+          list.push(`Only ${weekendsLeft} weekend${weekendsLeft === 1 ? '' : 's'} left before ${endLabel}.`);
+        } else if (left === 100) {
+          list.push('100 days out. Tomorrow drops into double digits.');
+        } else if (left < 14) {
+          list.push(`Only ${weekendsLeft} weekend${weekendsLeft === 1 ? '' : 's'} stand between you and ${endLabel}.`);
+        }
+
+        list.push(`${wakingHours} waking hours left — spend them intentionally.`);
+        list.push(`${focusHours} hours of 90-min deep focus are still on the table.`);
+        if (mondaysLeft > 0) {
+          list.push(`${mondaysLeft} fresh-start Monday${mondaysLeft === 1 ? '' : 's'} left before ${endLabel}.`);
+        }
+        if (left >= 14) {
+          list.push(moons < 1
+            ? 'Less than one full lunar cycle remains.'
+            : `Roughly ${moons.toFixed(1)} full moons until your finish line.`);
+        }
+        list.push(`${data.pct.toFixed(1)}% behind you. Let the rest count twice.`);
+        return list;
+      }
+
+      function getActiveInsightText(data) {
+        currentInsights = generateTimeInsights(data);
+        const idx = Math.abs(state.insightIndex) % currentInsights.length;
+        const countLabel = `${idx + 1} / ${currentInsights.length}`;
+        const text = currentInsights[idx];
+        const fyCount = document.getElementById('fyInsightCount');
+        const stCount = document.getElementById('stInsightCount');
+        const fyQ = document.getElementById('fyInsightQuote');
+        const stQ = document.getElementById('stInsightQuote');
+        if (fyCount) fyCount.textContent = countLabel;
+        if (stCount) stCount.textContent = countLabel;
+        if (fyQ) fyQ.textContent = `"${text}"`;
+        if (stQ) stQ.textContent = `"${text}"`;
+        return text;
+      }
+
+      // ============================================================
+      // 5. Gallery Photo Background Engine (Pre-Buffered + Fallback)
+      // ============================================================
+      function updatePhotoBuffer(targetW, targetH) {
+        if (!photoImg) return;
+        const bw = Math.max(240, Math.round(targetW * 0.5));
+        const bh = Math.max(480, Math.round(targetH * 0.5));
+        photoBufferCanvas.width = bw;
+        photoBufferCanvas.height = bh;
+
+        const iw = photoImg.naturalWidth || photoImg.width;
+        const ih = photoImg.naturalHeight || photoImg.height;
+        const scaleBase = Math.max(bw / iw, bh / ih);
+        const zoom = state.photoZoom / 100;
+        const bleed = state.photoBlur > 0 ? Math.ceil(state.photoBlur * 2.2) : 0;
+        const dw = iw * scaleBase * zoom + bleed * 2;
+        const dh = ih * scaleBase * zoom + bleed * 2;
+        const dx = (bw - dw) / 2;
+        const maxPanY = Math.max(0, (dh - bh) * 0.42);
+        const dy = (bh - dh) / 2 + (state.photoPanY / 50) * maxPanY;
+
+        photoBufferCtx.clearRect(0, 0, bw, bh);
+
+        const supportsFilter = 'filter' in photoBufferCtx;
+        if (state.photoBlur > 0 && supportsFilter) {
+          photoBufferCtx.save();
+          photoBufferCtx.filter = `blur(${Math.round(state.photoBlur * 0.85)}px)`;
+          photoBufferCtx.drawImage(photoImg, dx, dy, dw, dh);
+          photoBufferCtx.restore();
+        } else if (state.photoBlur > 0 && !supportsFilter) {
+          // Multi-pass downscale/upscale fallback for older WebViews
+          const factor = Math.max(0.06, 1 - state.photoBlur * 0.036);
+          const sw = Math.max(12, Math.round(bw * factor));
+          const sh = Math.max(24, Math.round(bh * factor));
+          const tmp = document.createElement('canvas');
+          tmp.width = sw;
+          tmp.height = sh;
+          const tCtx = tmp.getContext('2d');
+          tCtx.drawImage(photoImg, dx * factor, dy * factor, dw * factor, dh * factor);
+          photoBufferCtx.imageSmoothingEnabled = true;
+          photoBufferCtx.drawImage(tmp, 0, 0, bw, bh);
+        } else {
+          photoBufferCtx.drawImage(photoImg, dx, dy, dw, dh);
+        }
+
+        photoBufferDirty = false;
+      }
+
+      function handlePhotoFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Please select a valid image file');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            photoImg = img;
+            state.photoActive = true;
+            state.photoName = file.name.slice(0, 24);
+            photoBufferDirty = true;
+            syncPhotoUI();
+            requestRender();
+            showToast('Gallery photo applied locally');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearPhoto() {
+        photoImg = null;
+        state.photoActive = false;
+        state.photoName = '';
+        photoBufferDirty = true;
+        document.getElementById('photoUploadInput').value = '';
+        syncPhotoUI();
+        requestRender();
+        showToast('Photo removed — back to theme');
+      }
+
+      function syncPhotoUI() {
+        const active = state.photoActive && !!photoImg;
+        document.getElementById('fyPhotoInline').classList.toggle('hidden', !active);
+        document.getElementById('stPhotoControls').classList.toggle('hidden', !active);
+        document.getElementById('btnRemovePhotoST').classList.toggle('hidden', !active);
+        document.getElementById('photoStatusTitle').textContent = active ? `Active: ${state.photoName}` : 'Use your own photo';
+        document.getElementById('photoStatusSub').textContent = active ? 'Adjust dim, blur & framing below' : 'Processed locally · Zero upload';
+        document.getElementById('wizPhotoLabel').textContent = active ? 'Photo Ready ✓' : 'Upload Photo';
+        document.getElementById('fyBackdropLabel').textContent = active ? 'Custom Photo' : getTheme().name;
+      }
+
+      // ============================================================
+      // 6. Canvas Rendering Engine (All 5 Concepts at 60fps)
+      // ============================================================
+      function getTheme() {
+        return THEMES.find(t => t.id === state.themeId) || THEMES[0];
+      }
+
+      function fontString(weight, sizePx) {
+        const fam = state.fontFamily === 'Instrument Serif'
+          ? '"Instrument Serif", Georgia, serif'
+          : state.fontFamily === 'JetBrains Mono'
+            ? '"JetBrains Mono", ui-monospace, monospace'
+            : state.fontFamily === 'Space Grotesk'
+              ? '"Space Grotesk", "Inter", sans-serif'
+              : '"Inter", -apple-system, sans-serif';
+        return `${weight} ${sizePx}px ${fam}`;
+      }
+
+      function addShapeToPath(c, cx, cy, size, shape) {
+        const r = size / 2;
+        if (shape === 'circle') {
+          c.moveTo(cx + r, cy);
+          c.arc(cx, cy, r, 0, Math.PI * 2);
+        } else if (shape === 'squircle') {
+          const x = cx - r, y = cy - r, rad = size * 0.28;
+          if (typeof c.roundRect === 'function') c.roundRect(x, y, size, size, rad);
+          else c.rect(x, y, size, size);
+        } else if (shape === 'pill') {
+          const w = size * 1.16, h = size * 0.62;
+          if (typeof c.roundRect === 'function') c.roundRect(cx - w / 2, cy - h / 2, w, h, h / 2);
+          else c.rect(cx - w / 2, cy - h / 2, w, h);
+        } else {
+          const dr = r * 1.08;
+          c.moveTo(cx, cy - dr);
+          c.lineTo(cx + dr, cy);
+          c.lineTo(cx, cy + dr);
+          c.lineTo(cx - dr, cy);
+          c.closePath();
+        }
+      }
+
+      function drawWrappedText(text, cx, cy, maxWidth, lineHeight, maxLines = 2) {
+        const words = text.split(/\s+/);
+        const lines = [];
+        let line = '';
+        for (const word of words) {
+          const test = line ? `${line} ${word}` : word;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = word;
+            if (lines.length === maxLines - 1) break;
+          } else {
+            line = test;
+          }
+        }
+        if (line && lines.length < maxLines) {
+          const usedWords = lines.join(' ').split(/\s+/).filter(Boolean).length;
+          const remaining = words.slice(usedWords).join(' ');
+          lines.push(remaining || line);
+        }
+        const totalH = (lines.length - 1) * lineHeight;
+        const startY = cy - totalH / 2;
+        lines.forEach((l, i) => ctx.fillText(l, cx, startY + i * lineHeight));
+      }
+
+      function drawBackground(W, H, theme) {
+        if (state.photoActive && photoImg) {
+          if (photoBufferDirty) updatePhotoBuffer(W, H);
+          ctx.drawImage(photoBufferCanvas, 0, 0, W, H);
+          // Global dim scrim
+          const dimAlpha = state.photoDim / 100;
+          ctx.fillStyle = `rgba(0,0,0,${dimAlpha})`;
+          ctx.fillRect(0, 0, W, H);
+          // Top clock protection vignette
+          const topGrad = ctx.createLinearGradient(0, 0, 0, H * 0.34);
+          topGrad.addColorStop(0, `rgba(0,0,0,${Math.min(0.75, dimAlpha * 0.9 + 0.15)})`);
+          topGrad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = topGrad;
+          ctx.fillRect(0, 0, W, H * 0.34);
+          // Bottom subtle legibility vignette
+          const botGrad = ctx.createLinearGradient(0, H * 0.72, 0, H);
+          botGrad.addColorStop(0, 'rgba(0,0,0,0)');
+          botGrad.addColorStop(1, `rgba(0,0,0,${Math.min(0.7, dimAlpha * 0.8 + 0.15)})`);
+          ctx.fillStyle = botGrad;
+          ctx.fillRect(0, H * 0.72, W, H * 0.28);
+        } else {
+          ctx.fillStyle = state.baseBg;
+          ctx.fillRect(0, 0, W, H);
+
+          const meshAlpha = state.meshIntensity / 100;
+          if (meshAlpha > 0.005) {
+            ctx.save();
+            const orbs = [
+              { x: W * 0.16, y: H * 0.18, r: Math.max(W, H) * 0.68, color: theme.mesh[0], a: 0.92 },
+              { x: W * 0.88, y: H * 0.46, r: Math.max(W, H) * 0.72, color: theme.mesh[1], a: 0.86 },
+              { x: W * 0.24, y: H * 0.84, r: Math.max(W, H) * 0.64, color: theme.mesh[2], a: 0.8 }
+            ];
+            for (const o of orbs) {
+              const { r, g, b } = hexToRgb(o.color);
+              const g2 = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+              g2.addColorStop(0, `rgba(${r},${g},${b},${o.a * meshAlpha})`);
+              g2.addColorStop(0.55, `rgba(${r},${g},${b},${o.a * meshAlpha * 0.36})`);
+              g2.addColorStop(1, `rgba(${r},${g},${b},0)`);
+              ctx.fillStyle = g2;
+              ctx.fillRect(0, 0, W, H);
+            }
+            ctx.restore();
+          }
+        }
+
+        // Film grain
+        if (state.grainAmount > 0) {
+          if (!grainPattern) grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+          if (grainPattern) {
+            ctx.save();
+            const lightBg = !state.photoActive && isLightColor(state.baseBg);
+            ctx.globalAlpha = (state.grainAmount / 100) * 0.45;
+            ctx.globalCompositeOperation = lightBg ? 'multiply' : 'overlay';
+            ctx.fillStyle = grainPattern;
+            ctx.fillRect(0, 0, W, H);
+            ctx.restore();
+          }
+        }
+      }
+
+      function renderConceptMatrix(W, H, data, centerY, gridAreaW, gridLeft, palette) {
+        let cols = 15, rows = 25, cellW = 0, cellH = 0, dotSize = 0, totalGridH = 0;
+        let startX = gridLeft, startY = centerY;
+        const positions = [];
+        let showMonthHeaders = false;
+        let ageLabelCols = null;
+
+        if (state.mode === 'year' && state.yearLayout === 'months') {
+          showMonthHeaders = true;
+          cols = 12; rows = 31;
+          cellW = gridAreaW / cols;
+          cellH = Math.min(cellW * 0.72, (H * 0.48) / rows);
+          dotSize = Math.min(cellW, cellH) * 0.56;
+          totalGridH = (rows - 1) * cellH;
+          startY = centerY - totalGridH / 2 + cellH * 0.4;
+          startX = gridLeft + cellW / 2;
+          let idx = 0;
+          for (let m = 0; m < 12; m++) {
+            const dim = new Date(state.year, m + 1, 0).getDate();
+            for (let d = 0; d < dim; d++) positions.push({ index: idx++, x: startX + m * cellW, y: startY + d * cellH });
+          }
+        } else if (state.mode === 'life') {
+          cols = 52; rows = data.totalYears;
+          const axisPad = state.showAgeLabels ? W * 0.045 : 0;
+          cellW = (gridAreaW - axisPad) / cols;
+          cellH = Math.min(cellW * 1.18, (H * 0.52) / rows);
+          dotSize = Math.min(cellW, cellH) * 0.66;
+          totalGridH = (rows - 1) * cellH;
+          startY = centerY - totalGridH / 2;
+          startX = gridLeft + axisPad + cellW / 2;
+          ageLabelCols = { x: gridLeft + axisPad * 0.4, startY, cellH, totalYears: rows };
+          for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+            positions.push({ index: r * cols + c, x: startX + c * cellW, y: startY + r * cellH });
+          }
+        } else {
+          const n = data.total;
+          if (state.mode === 'countdown') {
+            cols = n <= 31 ? 7 : n <= 100 ? 10 : n <= 200 ? 14 : 15;
+          } else {
+            cols = 15;
+          }
+          rows = Math.ceil(n / cols);
+          cellW = gridAreaW / cols;
+          cellH = Math.min(cellW * 0.98, (H * 0.45) / rows);
+          startX = (W - (cols - 1) * cellW) / 2;
+          dotSize = Math.min(cellW, cellH) * (n <= 35 ? 0.56 : n <= 100 ? 0.5 : 0.46);
+          totalGridH = (rows - 1) * cellH;
+          startY = centerY - totalGridH / 2;
+          for (let i = 0; i < n; i++) {
+            positions.push({ index: i, x: startX + (i % cols) * cellW, y: startY + Math.floor(i / cols) * cellH });
+          }
+        }
+
+        const gridTopY = startY - dotSize / 2;
+        const gridBottomY = startY + totalGridH + dotSize / 2;
+
+        if (state.mode === 'countdown' && data.title) {
+          ctx.save();
+          ctx.fillStyle = palette.textPrimary;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.font = fontString(state.fontFamily === 'Instrument Serif' ? '400' : '600', Math.round(W * 0.028));
+          if ('letterSpacing' in ctx) ctx.letterSpacing = '0.16em';
+          ctx.fillText(data.title, W / 2, gridTopY - H * 0.026);
+          ctx.restore();
+        }
+        if (showMonthHeaders) {
+          ctx.save();
+          ctx.fillStyle = palette.textMuted;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.font = fontString('600', Math.round(Math.max(17, cellW * 0.24)));
+          for (let m = 0; m < 12; m++) ctx.fillText(MONTH_LETTERS[m], startX + m * cellW, gridTopY - H * 0.012);
+          ctx.restore();
+        }
+        if (ageLabelCols) {
+          ctx.save();
+          ctx.fillStyle = palette.textMuted;
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.font = fontString('500', Math.round(Math.max(14, W * 0.013)));
+          for (let age = 10; age < ageLabelCols.totalYears; age += 10) {
+            ctx.fillText(String(age), ageLabelCols.x, ageLabelCols.startY + (age - 1) * ageLabelCols.cellH);
+          }
+          ctx.restore();
+        }
+
+        const todayIdx = data.currentIndex;
+        const hasToday = data.passedCount > 0 && todayIdx >= 0;
+
+        ctx.save();
+        ctx.beginPath();
+        for (const p of positions) {
+          if (p.index < todayIdx || (data.leftCount === 0 && p.index <= todayIdx && state.mode === 'countdown' && hasToday)) {
+            addShapeToPath(ctx, p.x, p.y, dotSize, state.dotShape);
+          }
+        }
+        ctx.fillStyle = palette.past;
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath();
+        for (const p of positions) {
+          if (p.index > todayIdx || (!hasToday && p.index >= 0)) {
+            addShapeToPath(ctx, p.x, p.y, dotSize, state.dotShape);
+          }
+        }
+        ctx.fillStyle = palette.future;
+        ctx.fill();
+        ctx.restore();
+
+        if (hasToday && todayIdx < positions.length) {
+          const tp = positions[todayIdx];
+          const { r, g, b } = hexToRgb(state.accent);
+          const glowR = dotSize * 2.5;
+          const glow = ctx.createRadialGradient(tp.x, tp.y, dotSize * 0.1, tp.x, tp.y, glowR);
+          glow.addColorStop(0, `rgba(${r},${g},${b},0.6)`);
+          glow.addColorStop(0.5, `rgba(${r},${g},${b},0.18)`);
+          glow.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(tp.x, tp.y, glowR, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (state.mode !== 'life') {
+            ctx.save();
+            ctx.beginPath();
+            addShapeToPath(ctx, tp.x, tp.y, dotSize * 1.48, state.dotShape);
+            ctx.strokeStyle = `rgba(${r},${g},${b},0.58)`;
+            ctx.lineWidth = Math.max(2, dotSize * 0.11);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.save();
+          ctx.beginPath();
+          addShapeToPath(ctx, tp.x, tp.y, dotSize * 1.06, state.dotShape);
+          ctx.fillStyle = state.accent;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        return gridBottomY;
+      }
+
+      function renderConceptTally(W, H, data, centerY, gridAreaW, palette) {
+        const n = data.total;
+        const cols = state.mode === 'life' ? 52 : (n <= 40 ? 10 : n <= 120 ? 15 : 25);
+        const rows = Math.ceil(n / cols);
+        const cellW = gridAreaW / cols;
+        const maxH = H * (state.mode === 'life' ? 0.50 : 0.42);
+        const rowH = Math.min(cellW * (state.mode === 'life' ? 1.45 : 2.1), maxH / rows);
+        const barW = Math.max(2.5, cellW * (state.mode === 'life' ? 0.36 : 0.34));
+        const totalW = (cols - 1) * cellW;
+        const startX = (W - totalW) / 2;
+        const totalH = (rows - 1) * rowH;
+        const startY = centerY - totalH / 2;
+        const todayIdx = data.currentIndex;
+
+        if (state.mode === 'countdown' || state.mode === 'year') {
+          ctx.save();
+          ctx.fillStyle = palette.textMuted;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.font = fontString('600', Math.round(W * 0.022));
+          if ('letterSpacing' in ctx) ctx.letterSpacing = '0.2em';
+          ctx.fillText(data.kicker, W / 2, startY - rowH * 0.72);
+          ctx.restore();
+        }
+
+        const pastH = rowH * 0.62;
+        const futureH = rowH * 0.3;
+
+        // Passed bars batched
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i < Math.min(todayIdx, n); i++) {
+          const x = startX + (i % cols) * cellW - barW / 2;
+          const y = startY + Math.floor(i / cols) * rowH - pastH / 2;
+          if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, barW, pastH, barW / 2);
+          else ctx.rect(x, y, barW, pastH);
+        }
+        ctx.fillStyle = palette.past;
+        ctx.fill();
+        ctx.restore();
+
+        // Future bars batched
+        ctx.save();
+        ctx.beginPath();
+        for (let i = data.passedCount > 0 ? todayIdx + 1 : 0; i < n; i++) {
+          const x = startX + (i % cols) * cellW - barW / 2;
+          const y = startY + Math.floor(i / cols) * rowH - futureH / 2;
+          if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, barW, futureH, barW / 2);
+          else ctx.rect(x, y, barW, futureH);
+        }
+        ctx.fillStyle = palette.future;
+        ctx.fill();
+        ctx.restore();
+
+        // Today glowing beam
+        if (data.passedCount > 0 && todayIdx >= 0 && todayIdx < n) {
+          const cx = startX + (todayIdx % cols) * cellW;
+          const cy = startY + Math.floor(todayIdx / cols) * rowH;
+          const beamH = rowH * 0.84;
+          const { r, g, b } = hexToRgb(state.accent);
+          const glow = ctx.createRadialGradient(cx, cy, 1, cx, cy, beamH * 0.9);
+          glow.addColorStop(0, `rgba(${r},${g},${b},0.62)`);
+          glow.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(cx, cy, beamH * 0.9, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.save();
+          ctx.beginPath();
+          const bw = barW * 1.45;
+          if (typeof ctx.roundRect === 'function') ctx.roundRect(cx - bw / 2, cy - beamH / 2, bw, beamH, bw / 2);
+          else ctx.rect(cx - bw / 2, cy - beamH / 2, bw, beamH);
+          ctx.fillStyle = state.accent;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        return startY + totalH + rowH * 0.45;
+      }
+
+      function renderConceptPoster(W, H, data, centerY, gridAreaW, palette) {
+        const leftX = (W - gridAreaW) / 2;
+
+        // Top kicker
+        ctx.save();
+        ctx.fillStyle = palette.textMuted;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = fontString('600', Math.round(W * 0.024));
+        if ('letterSpacing' in ctx) ctx.letterSpacing = '0.28em';
+        ctx.fillText(data.kicker, W / 2, centerY - H * 0.13);
+        ctx.restore();
+
+        // Giant Hero Numeral
+        const heroStr = data.leftCount.toLocaleString();
+        const heroScale = heroStr.length >= 4 ? 0.175 : heroStr.length === 3 ? 0.215 : 0.265;
+        ctx.save();
+        ctx.fillStyle = palette.textPrimary;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const heroWeight = state.fontFamily === 'Instrument Serif' ? '400' : '700';
+        ctx.font = fontString(heroWeight, Math.round(W * heroScale));
+        if ('letterSpacing' in ctx && state.fontFamily !== 'Instrument Serif') ctx.letterSpacing = '-0.04em';
+        ctx.fillText(heroStr, W / 2, centerY - H * 0.032);
+        ctx.restore();
+
+        // Subtitle
+        ctx.save();
+        ctx.fillStyle = state.accent;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = fontString('600', Math.round(W * 0.025));
+        if ('letterSpacing' in ctx) ctx.letterSpacing = '0.24em';
+        ctx.fillText(`${data.unitWord} REMAINING`, W / 2, centerY + H * 0.068);
+        ctx.restore();
+
+        // Precision 40-segment progress bar
+        const segs = 40;
+        const barY = centerY + H * 0.115;
+        const barH = Math.max(12, Math.round(H * 0.0115));
+        const gap = Math.max(4, gridAreaW * 0.0085);
+        const segW = (gridAreaW - gap * (segs - 1)) / segs;
+        const filledSegs = Math.round((data.pct / 100) * segs);
+
+        for (let i = 0; i < segs; i++) {
+          const sx = leftX + i * (segW + gap);
+          const isCurrent = i === Math.max(0, Math.min(segs - 1, filledSegs - 1)) && data.passedCount > 0;
+          ctx.fillStyle = isCurrent ? state.accent : (i < filledSegs ? palette.past : palette.future);
+          ctx.beginPath();
+          if (typeof ctx.roundRect === 'function') ctx.roundRect(sx, barY, segW, isCurrent ? barH * 1.45 : barH, 3);
+          else ctx.rect(sx, barY, segW, barH);
+          ctx.fill();
+        }
+
+        // Metadata row under bar
+        ctx.save();
+        ctx.fillStyle = palette.textMuted;
+        ctx.textBaseline = 'top';
+        ctx.font = fontString('500', Math.round(W * 0.021));
+        if ('letterSpacing' in ctx) ctx.letterSpacing = '0.1em';
+        ctx.textAlign = 'left';
+        ctx.fillText(`PASSED: ${data.passedCount.toLocaleString()}`, leftX, barY + barH + H * 0.018);
+        ctx.textAlign = 'right';
+        ctx.fillText(`${data.pct.toFixed(1)}% ELAPSED`, leftX + gridAreaW, barY + barH + H * 0.018);
+        ctx.restore();
+
+        return barY + barH + H * 0.055;
+      }
+
+      function renderConceptRing(W, H, data, centerY, gridAreaW, palette) {
+        const radius = Math.min(gridAreaW * 0.42, H * 0.165);
+        const ticks = state.mode === 'countdown' && data.total <= 120 ? Math.max(24, data.total) : 72;
+        const activeTick = Math.min(ticks - 1, Math.floor((data.pct / 100) * ticks));
+        const innerR = radius * 0.84;
+
+        // Subtle inner hairline ring
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(W / 2, centerY, radius * 0.75, 0, Math.PI * 2);
+        ctx.strokeStyle = palette.future;
+        ctx.lineWidth = Math.max(1.5, W * 0.002);
+        ctx.stroke();
+        ctx.restore();
+
+        // Radial Ticks
+        for (let i = 0; i < ticks; i++) {
+          const angle = -Math.PI / 2 + (i / ticks) * Math.PI * 2;
+          const isCurrent = data.passedCount > 0 && i === activeTick;
+          const isPassed = i < activeTick;
+          const r1 = innerR;
+          const r2 = isCurrent ? radius * 1.12 : (isPassed ? radius * 1.01 : radius * 0.96);
+
+          if (isCurrent) {
+            const { r, g, b } = hexToRgb(state.accent);
+            const tipX = W / 2 + Math.cos(angle) * r2;
+            const tipY = centerY + Math.sin(angle) * r2;
+            const glow = ctx.createRadialGradient(tipX, tipY, 1, tipX, tipY, radius * 0.18);
+            glow.addColorStop(0, `rgba(${r},${g},${b},0.6)`);
+            glow.addColorStop(1, `rgba(${r},${g},${b},0)`);
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(tipX, tipY, radius * 0.18, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(W / 2 + Math.cos(angle) * r1, centerY + Math.sin(angle) * r1);
+          ctx.lineTo(W / 2 + Math.cos(angle) * r2, centerY + Math.sin(angle) * r2);
+          ctx.strokeStyle = isCurrent ? state.accent : (isPassed ? palette.past : palette.future);
+          ctx.lineWidth = isCurrent ? Math.max(5, W * 0.0085) : Math.max(2.5, W * 0.0046);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Centered Dial Readout
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = palette.textPrimary;
+        const bigStr = `${data.leftCount.toLocaleString()}${data.unitShort}`;
+        ctx.font = fontString(state.fontFamily === 'Instrument Serif' ? '400' : '700', Math.round(radius * 0.42));
+        ctx.fillText(bigStr, W / 2, centerY - radius * 0.06);
+
+        ctx.fillStyle = state.accent;
+        ctx.font = fontString('600', Math.round(radius * 0.145));
+        if ('letterSpacing' in ctx) ctx.letterSpacing = '0.16em';
+        ctx.fillText(`${data.pct.toFixed(1)}%`, W / 2, centerY + radius * 0.23);
+
+        ctx.fillStyle = palette.textMuted;
+        ctx.font = fontString('500', Math.round(radius * 0.095));
+        ctx.fillText(data.kicker, W / 2, centerY - radius * 0.34);
+        ctx.restore();
+
+        return centerY + radius * 1.18;
+      }
+
+      function renderConceptBlocks(W, H, data, centerY, gridAreaW, gridLeft, palette) {
+        if (state.mode === 'year') {
+          // 12 Month Cards (3 cols × 4 rows)
+          const cols = 3, rows = 4;
+          const gapX = gridAreaW * 0.055;
+          const gapY = H * 0.022;
+          const cardW = (gridAreaW - gapX * (cols - 1)) / cols;
+          const cardH = Math.min(cardW * 0.92, (H * 0.44 - gapY * (rows - 1)) / rows);
+          const totalH = rows * cardH + (rows - 1) * gapY;
+          const startY = centerY - totalH / 2;
+          const todayIdx = data.currentIndex;
+
+          let globalDay = 0;
+          for (let m = 0; m < 12; m++) {
+            const c = m % cols, r = Math.floor(m / cols);
+            const x = gridLeft + c * (cardW + gapX);
+            const y = startY + r * (cardH + gapY);
+
+            // Subtle card frame
+            ctx.save();
+            ctx.fillStyle = state.photoActive || !isLightColor(state.baseBg) ? 'rgba(255,255,255,0.04)' : 'rgba(15,23,42,0.04)';
+            ctx.strokeStyle = palette.future;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, cardW, cardH, Math.round(cardW * 0.09));
+            else ctx.rect(x, y, cardW, cardH);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // Month micro label
+            ctx.save();
+            ctx.fillStyle = palette.textMuted;
+            ctx.font = fontString('600', Math.round(Math.max(15, cardW * 0.09)));
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            if ('letterSpacing' in ctx) ctx.letterSpacing = '0.12em';
+            ctx.fillText(MONTH_SHORT[m], x + cardW * 0.1, y + cardH * 0.09);
+            ctx.restore();
+
+            // Mini day grid inside card (7 cols)
+            const dim = new Date(state.year, m + 1, 0).getDate();
+            const padX = cardW * 0.11;
+            const innerW = cardW - padX * 2;
+            const innerTop = y + cardH * 0.3;
+            const innerH = cardH - (innerTop - y) - cardH * 0.1;
+            const dCols = 7, dRows = 5;
+            const stepX = innerW / (dCols - 1);
+            const stepY = innerH / (dRows - 1);
+            const dotR = Math.min(stepX, stepY) * 0.34;
+
+            for (let d = 0; d < dim; d++) {
+              const dx = x + padX + (d % dCols) * stepX;
+              const dy = innerTop + Math.floor(d / dCols) * stepY;
+              ctx.beginPath();
+              ctx.arc(dx, dy, globalDay === todayIdx ? dotR * 1.25 : dotR, 0, Math.PI * 2);
+              ctx.fillStyle = globalDay === todayIdx ? state.accent : (globalDay < todayIdx ? palette.past : palette.future);
+              ctx.fill();
+              globalDay++;
+            }
+          }
+          return startY + totalH;
+        }
+
+        if (state.mode === 'countdown') {
+          // Group days into Week Blocks (7 days per card) or 10-day phase blocks
+          const groupSize = data.total <= 140 ? 7 : 10;
+          const groups = Math.ceil(data.total / groupSize);
+          const cols = groups <= 8 ? 2 : groups <= 16 ? 3 : 4;
+          const rows = Math.ceil(groups / cols);
+          const gapX = gridAreaW * 0.04;
+          const gapY = H * 0.015;
+          const cardW = (gridAreaW - gapX * (cols - 1)) / cols;
+          const cardH = Math.min(cardW * 0.44, (H * 0.44 - gapY * (rows - 1)) / rows);
+          const totalH = rows * cardH + (rows - 1) * gapY;
+          const startY = centerY - totalH / 2;
+          const todayIdx = data.currentIndex;
+
+          ctx.save();
+          ctx.fillStyle = palette.textPrimary;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.font = fontString('600', Math.round(W * 0.026));
+          if ('letterSpacing' in ctx) ctx.letterSpacing = '0.18em';
+          ctx.fillText(data.title, W / 2, startY - H * 0.024);
+          ctx.restore();
+
+          for (let g = 0; g < groups; g++) {
+            const c = g % cols, r = Math.floor(g / cols);
+            const x = gridLeft + c * (cardW + gapX);
+            const y = startY + r * (cardH + gapY);
+
+            ctx.save();
+            ctx.fillStyle = state.photoActive || !isLightColor(state.baseBg) ? 'rgba(255,255,255,0.035)' : 'rgba(15,23,42,0.035)';
+            ctx.strokeStyle = palette.future;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, cardW, cardH, 12);
+            else ctx.rect(x, y, cardW, cardH);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // Label
+            ctx.save();
+            ctx.fillStyle = palette.textMuted;
+            ctx.font = fontString('600', Math.round(Math.max(12, cardH * 0.22)));
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText(groupSize === 7 ? `W${g + 1}` : `P${g + 1}`, x + cardW * 0.09, y + cardH * 0.14);
+            ctx.restore();
+
+            // Dots inside week/phase
+            const countInGroup = Math.min(groupSize, data.total - g * groupSize);
+            const padX = cardW * 0.09;
+            const dotAreaW = cardW - padX * 2;
+            const stepX = countInGroup > 1 ? dotAreaW / (groupSize - 1) : 0;
+            const dotR = Math.min(stepX * 0.36, cardH * 0.14);
+            const dy = y + cardH * 0.66;
+            for (let k = 0; k < countInGroup; k++) {
+              const idx = g * groupSize + k;
+              const dx = x + padX + k * stepX;
+              ctx.beginPath();
+              ctx.arc(dx, dy, idx === todayIdx && data.passedCount > 0 ? dotR * 1.25 : dotR, 0, Math.PI * 2);
+              ctx.fillStyle = idx === todayIdx && data.passedCount > 0 ? state.accent : (idx < todayIdx ? palette.past : palette.future);
+              ctx.fill();
+            }
+          }
+          return startY + totalH;
+        }
+
+        // Life in Weeks: Decade Chapters with horizontal gap every 10 rows
+        const cols = 52;
+        const decades = Math.ceil(data.totalYears / 10);
+        const axisPad = state.showAgeLabels ? W * 0.055 : 0;
+        const cellW = (gridAreaW - axisPad) / cols;
+        const decadeGap = H * 0.011;
+        const maxH = H * 0.54 - (decades - 1) * decadeGap;
+        const cellH = Math.min(cellW * 1.05, maxH / data.totalYears);
+        const dotR = Math.min(cellW, cellH) * 0.35;
+        const totalH = data.totalYears * cellH + (decades - 1) * decadeGap;
+        const startY = centerY - totalH / 2;
+        const startX = gridLeft + axisPad + cellW / 2;
+        const todayIdx = data.currentIndex;
+
+        for (let r = 0; r < data.totalYears; r++) {
+          const decIdx = Math.floor(r / 10);
+          const y = startY + r * cellH + decIdx * decadeGap + cellH / 2;
+
+          if (state.showAgeLabels && r % 10 === 0) {
+            ctx.save();
+            ctx.fillStyle = palette.textMuted;
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'top';
+            ctx.font = fontString('600', Math.round(Math.max(13, W * 0.014)));
+            ctx.fillText(`${String(r).padStart(2, '0')}s`, gridLeft + axisPad * 0.72, y - cellH * 0.45);
+            ctx.restore();
+          }
+
+          for (let c = 0; c < cols; c++) {
+            const idx = r * cols + c;
+            const x = startX + c * cellW;
+            ctx.beginPath();
+            ctx.arc(x, y, idx === todayIdx ? dotR * 1.35 : dotR, 0, Math.PI * 2);
+            ctx.fillStyle = idx === todayIdx ? state.accent : (idx < todayIdx ? palette.past : palette.future);
+            ctx.fill();
+          }
+        }
+        return startY + totalH;
+      }
+
+      let renderScheduled = false;
+      function requestRender() {
+        if (renderScheduled) return;
+        renderScheduled = true;
+        requestAnimationFrame(() => {
+          renderScheduled = false;
+          renderWallpaper();
+        });
+      }
+
+      function renderWallpaper() {
+        const W = state.deviceWidth;
+        const H = state.deviceHeight;
+        if (canvas.width !== W || canvas.height !== H) {
+          canvas.width = W;
+          canvas.height = H;
+          photoBufferDirty = true;
+        }
+
+        const theme = getTheme();
+        const isLightBg = !state.photoActive && isLightColor(state.baseBg);
+        lockOverlay.classList.toggle('light-theme', isLightBg);
+
+        drawBackground(W, H, theme);
+
+        const data = computeModeData();
+        const insightText = getActiveInsightText(data);
+
+        const palette = {
+          past: state.colorMode === 'accent' ? state.accent : (isLightBg ? '#0f172a' : theme.past),
+          future: isLightBg ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.17)',
+          textPrimary: isLightBg ? 'rgba(15,23,42,0.9)' : 'rgba(244,244,245,0.92)',
+          textMuted: isLightBg ? 'rgba(51,65,85,0.62)' : 'rgba(228,228,231,0.64)'
+        };
+
+        const centerY = H * (0.50 + state.yOffset / 100);
+        const gridAreaW = W * (state.gridWidthPct / 100);
+        const gridLeft = (W - gridAreaW) / 2;
+
+        let bottomY;
+        if (state.concept === 'tally') bottomY = renderConceptTally(W, H, data, centerY, gridAreaW, palette);
+        else if (state.concept === 'poster') bottomY = renderConceptPoster(W, H, data, centerY, gridAreaW, palette);
+        else if (state.concept === 'ring') bottomY = renderConceptRing(W, H, data, centerY, gridAreaW, palette);
+        else if (state.concept === 'blocks') bottomY = renderConceptBlocks(W, H, data, centerY, gridAreaW, gridLeft, palette);
+        else bottomY = renderConceptMatrix(W, H, data, centerY, gridAreaW, gridLeft, palette);
+
+        // Stats caption (omit for poster since poster includes metadata row)
+        if (state.captionStyle !== 'hidden' && state.concept !== 'poster') {
+          let cap = '';
+          const pctStr = `${data.pct.toFixed(1)}%`;
+          if (state.captionStyle === 'minimal') {
+            const leftLbl = state.mode === 'life' ? `${data.leftCount.toLocaleString()}W LEFT` : `${data.leftCount}D LEFT`;
+            const pref = state.mode === 'year' ? `${state.year}` : state.mode === 'countdown' ? `${data.passedCount}/${data.total}` : `WK ${data.passedCount.toLocaleString()}`;
+            cap = `${pref}  ·  ${pctStr}  ·  ${leftLbl}`;
+          } else if (state.captionStyle === 'days') {
+            cap = `${data.leftCount.toLocaleString()} ${data.unitWord} LEFT`;
+          } else {
+            cap = `${pctStr} COMPLETE`;
+          }
+
+          ctx.save();
+          ctx.fillStyle = palette.textMuted;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.font = fontString('500', Math.round(W * 0.0205));
+          if ('letterSpacing' in ctx) ctx.letterSpacing = '0.12em';
+          ctx.fillText(cap, W / 2, Math.min(H * 0.785, bottomY + H * 0.025));
+          ctx.restore();
+        }
+
+        // Smart English Time Perspective / Custom Quote Override
+        const footerQuote = state.customMantra.trim()
+          ? state.customMantra.trim()
+          : (state.showInsightOnCanvas ? insightText : '');
+
+        if (footerQuote) {
+          ctx.save();
+          ctx.fillStyle = palette.textPrimary;
+          ctx.globalAlpha = 0.78;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const isSerif = state.fontFamily === 'Instrument Serif' || !state.customMantra.trim();
+          const qSize = Math.round(W * (isSerif ? 0.032 : 0.022));
+          ctx.font = isSerif ? `italic 400 ${qSize}px "Instrument Serif", Georgia, serif` : fontString('400', qSize);
+          drawWrappedText(footerQuote, W / 2, H * 0.858, W * 0.80, qSize * 1.24, 2);
+          ctx.restore();
+        }
+
+        updateStatsUI(data);
+      }
+
+      // ============================================================
+      // 7. UI Builders & Synchronizers
+      // ============================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function buildDeviceSelect(selectEl, filterOs = null, includeCustom = false) {
+        selectEl.innerHTML = '';
+        const iosList = DEVICES.filter(d => d.os === 'ios');
+        const andList = DEVICES.filter(d => d.os === 'android');
+
+        if (!filterOs || filterOs === 'ios') {
+          const g1 = document.createElement('optgroup');
+          g1.label = 'iPhone (iOS)';
+          iosList.forEach(d => {
+            const o = document.createElement('option');
+            o.value = d.id;
+            o.textContent = `${d.label} (${d.w}×${d.h})`;
+            g1.appendChild(o);
+          });
+          selectEl.appendChild(g1);
+        }
+        if (!filterOs || filterOs === 'android') {
+          const g2 = document.createElement('optgroup');
+          g2.label = 'Android';
+          andList.forEach(d => {
+            const o = document.createElement('option');
+            o.value = d.id;
+            o.textContent = `${d.label} (${d.w}×${d.h})`;
+            g2.appendChild(o);
+          });
+          selectEl.appendChild(g2);
+        }
+        if (includeCustom) {
+          const oc = document.createElement('option');
+          oc.value = 'custom';
+          oc.textContent = 'Custom Resolution...';
+          selectEl.appendChild(oc);
+        }
+      }
+
+      function buildConceptGrids() {
+        ['fyConceptGrid', 'stConceptGrid', 'wizConceptGrid'].forEach(id => {
+          const el = document.getElementById(id);
+          el.innerHTML = '';
+          CONCEPTS.forEach(c => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'concept-card' + (c.id === state.concept ? ' active' : '');
+            btn.dataset.concept = c.id;
+            btn.innerHTML = `${c.svg}<span>${c.label}</span>`;
+            btn.addEventListener('click', () => {
+              state.concept = c.id;
+              syncConceptUI();
+              requestRender();
+            });
+            el.appendChild(btn);
+          });
+        });
+      }
+
+      function buildThemeUI() {
+        // Full studio grid
+        const grid = document.getElementById('themeGrid');
+        grid.innerHTML = '';
+        THEMES.forEach(t => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'theme-card' + (t.id === state.themeId ? ' active' : '');
+          btn.dataset.themeId = t.id;
+          const bg = t.meshDefault > 0
+            ? `radial-gradient(circle at 22% 20%, ${t.mesh[0]}, transparent 65%), radial-gradient(circle at 80% 80%, ${t.mesh[1]}, transparent 65%), ${t.base}`
+            : t.base;
+          btn.innerHTML = `<span class="theme-swatch" style="background:${bg}"><span class="theme-swatch-dot" style="background:${t.accent}"></span></span><span><span class="theme-name">${t.name}</span><span class="theme-sub">${t.sub}</span></span>`;
+          btn.addEventListener('click', () => applyTheme(t.id, true));
+          grid.appendChild(btn);
+        });
+
+        // For You quick strip (5 themes + upload photo button)
+        const quick = document.getElementById('fyQuickThemes');
+        quick.innerHTML = '';
+        ['obsidian', 'aurora', 'matcha', 'ember', 'sandstone'].forEach(tid => {
+          const t = THEMES.find(x => x.id === tid);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'quick-swatch' + (t.id === state.themeId && !state.photoActive ? ' active' : '');
+          b.dataset.quickTheme = t.id;
+          b.title = t.name;
+          b.style.background = t.meshDefault > 0
+            ? `radial-gradient(circle at 30% 28%, ${t.mesh[1]}, ${t.base} 75%)`
+            : t.base;
+          b.addEventListener('click', () => applyTheme(t.id, true));
+          quick.appendChild(b);
+        });
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'quick-swatch photo-btn';
+        upBtn.title = 'Use My Gallery Photo';
+        upBtn.innerHTML = '📷';
+        upBtn.addEventListener('click', () => document.getElementById('photoUploadInput').click());
+        quick.appendChild(upBtn);
+      }
+
+      function buildAccentSwatches() {
+        const container = document.getElementById('accentSwatches');
+        const pickerWrap = container.querySelector('.color-picker-wrap');
+        ACCENT_PRESETS.forEach(hex => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'swatch-dot';
+          dot.style.background = hex;
+          dot.dataset.accent = hex;
+          dot.addEventListener('click', () => {
+            state.accent = hex;
+            syncAccentUI();
+            requestRender();
+          });
+          container.insertBefore(dot, pickerWrap);
+        });
+      }
+
+      function applyTheme(themeId, disablePhoto = false) {
+        const t = THEMES.find(x => x.id === themeId);
+        if (!t) return;
+        if (disablePhoto && state.photoActive) {
+          state.photoActive = false;
+          syncPhotoUI();
+        }
+        state.themeId = t.id;
+        state.baseBg = t.base;
+        state.accent = t.accent;
+        state.meshIntensity = t.meshDefault;
+        state.grainAmount = t.grainDefault;
+
+        document.getElementById('activeThemeName').textContent = t.name;
+        document.getElementById('fyBackdropLabel').textContent = state.photoActive ? 'Custom Photo' : t.name;
+        document.getElementById('baseBgPicker').value = t.base;
+        document.getElementById('baseBgHex').textContent = t.base.toUpperCase();
+        document.getElementById('meshSlider').value = t.meshDefault;
+        document.getElementById('meshVal').textContent = `${t.meshDefault}%`;
+        document.getElementById('grainSlider').value = t.grainDefault;
+        document.getElementById('grainVal').textContent = `${t.grainDefault}%`;
+        syncAccentUI();
+        document.querySelectorAll('.theme-card').forEach(c => c.classList.toggle('active', c.dataset.themeId === t.id));
+        document.querySelectorAll('[data-quick-theme]').forEach(c => c.classList.toggle('active', c.dataset.quickTheme === t.id && !state.photoActive));
+        requestRender();
+      }
+
+      function syncAccentUI() {
+        document.getElementById('accentPicker').value = state.accent;
+        document.getElementById('accentHex').textContent = state.accent.toUpperCase();
+        document.querySelectorAll('.swatch-dot').forEach(el => el.classList.toggle('active', el.dataset.accent.toLowerCase() === state.accent.toLowerCase()));
+      }
+
+      function syncConceptUI() {
+        const c = CONCEPTS.find(x => x.id === state.concept) || CONCEPTS[0];
+        document.querySelectorAll('.concept-card').forEach(el => el.classList.toggle('active', el.dataset.concept === state.concept));
+        document.getElementById('fyConceptLabel').textContent = c.fullName;
+        document.getElementById('stConceptLabel').textContent = c.fullName;
+        document.getElementById('dotShapeCard').classList.toggle('hidden', state.concept !== 'matrix');
+      }
+
+      function syncOSUI() {
+        const isIOS = state.os === 'ios';
+        phoneFrame.classList.toggle('os-ios', isIOS);
+        phoneFrame.classList.toggle('os-android', !isIOS);
+        overlayIOS.classList.toggle('hidden', !isIOS);
+        overlayAndroid.classList.toggle('hidden', isIOS);
+        document.getElementById('osQuickLabel').textContent = isIOS ? 'iOS' : 'Android';
+        document.querySelectorAll('[data-os]').forEach(b => b.classList.toggle('active', b.dataset.os === state.os));
+        document.querySelectorAll('[data-wiz-os]').forEach(b => b.classList.toggle('active', b.dataset.wizOs === state.os));
+        updateProfilePill();
+      }
+
+      function applyDeviceById(id) {
+        if (id === 'custom') {
+          state.deviceId = 'custom';
+          document.getElementById('customResWrap').classList.remove('hidden');
+          return;
+        }
+        const d = DEVICES.find(x => x.id === id);
+        if (!d) return;
+        state.deviceId = d.id;
+        state.deviceWidth = d.w;
+        state.deviceHeight = d.h;
+        state.os = d.os;
+        document.getElementById('customResWrap').classList.add('hidden');
+        document.getElementById('deviceSelect').value = d.id;
+        phoneFrame.style.aspectRatio = `${d.w} / ${d.h}`;
+        resolutionBadge.textContent = `${d.w} × ${d.h} · PNG`;
+        photoBufferDirty = true;
+        syncOSUI();
+        requestRender();
+      }
+
+      function setMode(mode) {
+        stopAnimation();
+        state.mode = mode;
+        state.insightIndex = 0;
+
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+        document.querySelectorAll('[data-wiz-mode]').forEach(b => b.classList.toggle('active', b.dataset.wizMode === mode));
+
+        document.getElementById('stYearSection').classList.toggle('hidden', mode !== 'year');
+        document.getElementById('stCdSection').classList.toggle('hidden', mode !== 'countdown');
+        document.getElementById('stLifeSection').classList.toggle('hidden', mode !== 'life');
+
+        document.getElementById('fyYearControls').classList.toggle('hidden', mode !== 'year');
+        document.getElementById('fyCdControls').classList.toggle('hidden', mode !== 'countdown');
+        document.getElementById('fyLifeControls').classList.toggle('hidden', mode !== 'life');
+        document.getElementById('fyFocusTitle').textContent = mode === 'year' ? 'Year Progress' : mode === 'countdown' ? 'Target Countdown' : 'Life in Weeks';
+        document.getElementById('btnAnimateFY').classList.toggle('hidden', mode === 'life');
+
+        updateProfilePill();
+        requestRender();
+      }
+
+      function setDeckTab(tab) {
+        state.deckTab = tab;
+        document.querySelectorAll('.deck-mode-tab').forEach(b => b.classList.toggle('active', b.dataset.deck === tab));
+        document.getElementById('deckForYou').classList.toggle('hidden', tab !== 'foryou');
+        document.getElementById('deckStudio').classList.toggle('hidden', tab !== 'studio');
+        document.getElementById('studioSubtabs').classList.toggle('hidden', tab !== 'studio');
+      }
+
+      function setStudioSubtab(sub) {
+        state.studioSubtab = sub;
+        document.querySelectorAll('.subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.subtab === sub));
+        document.getElementById('subtabMode').classList.toggle('hidden', sub !== 'mode');
+        document.getElementById('subtabConcept').classList.toggle('hidden', sub !== 'concept');
+        document.getElementById('subtabBackdrop').classList.toggle('hidden', sub !== 'backdrop');
+        document.getElementById('subtabDevice').classList.toggle('hidden', sub !== 'device');
+      }
+
+      function updateProfilePill() {
+        const d = DEVICES.find(x => x.id === state.deviceId);
+        const devName = d ? d.label.split(' / ')[0] : 'Custom Screen';
+        const modeName = state.mode === 'year' ? 'Year Progress' : state.mode === 'countdown' ? (state.goalTitle || 'Countdown') : 'Life in Weeks';
+        document.getElementById('profilePillText').textContent = `📱 ${devName} · ${modeName}`;
+      }
+
+      function updateStatsUI(data) {
+        if (state.mode === 'year') {
+          document.getElementById('modeMeta').textContent = `${data.total} Days`;
+          document.getElementById('yearStatsMeta').textContent = `Day ${data.passedCount} / ${data.total} (${data.pct.toFixed(1)}%)`;
+          document.getElementById('fyYearDaysLeft').textContent = `${data.leftCount}D LEFT`;
+          document.getElementById('fyYearPct').textContent = `${data.pct.toFixed(1)}%`;
+          const isRealToday = state.year === today.getFullYear() && data.passedCount === dayOfYear(today);
+          document.getElementById('yearDayValue').textContent = isRealToday ? `Today (Day ${data.passedCount})` : `Day ${data.passedCount}`;
+        } else if (state.mode === 'countdown') {
+          document.getElementById('modeMeta').textContent = `${data.leftCount}D Left`;
+          document.getElementById('cdStatTotal').textContent = data.total.toLocaleString();
+          document.getElementById('cdStatPassed').textContent = data.passedCount.toLocaleString();
+          document.getElementById('cdStatLeft').textContent = data.leftCount.toLocaleString();
+        } else {
+          document.getElementById('modeMeta').textContent = `${data.total.toLocaleString()} Weeks`;
+          document.getElementById('lifeStatLived').textContent = data.passedCount.toLocaleString();
+          document.getElementById('lifeStatLeft').textContent = data.leftCount.toLocaleString();
+          document.getElementById('lifeStatPct').textContent = `${data.pct.toFixed(1)}%`;
+        }
+      }
+
+      function updateClockOverlay() {
+        const now = new Date();
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const dShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        document.getElementById('iosDate').textContent = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
+        document.getElementById('iosWidgetDate').textContent = `${dShort[now.getDay()].toUpperCase()} · ${now.getDate()}`;
+        document.getElementById('androidDate').textContent = `${dShort[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}  ·  ☀ 18°`;
+        const timeStr = state.useLiveClock
+          ? `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+          : '09:41';
+        document.getElementById('iosClock').textContent = timeStr;
+        document.getElementById('androidClock').textContent = timeStr;
+        document.getElementById('liveClockLabel').textContent = state.useLiveClock ? 'Live' : '09:41';
+      }
+
+      function syncInputsFromState() {
+        document.getElementById('yearSelect').value = String(state.year);
+        document.getElementById('fyYearSelect').value = String(state.year);
+        document.getElementById('yearDaySlider').max = String(daysInYear(state.year));
+        document.getElementById('yearDaySlider').value = String(state.previewDayOverride);
+        document.getElementById('goalTitle').value = state.goalTitle;
+        document.getElementById('fyGoalTitle').value = state.goalTitle;
+        document.getElementById('cdStartDate').value = state.cdStart;
+        document.getElementById('cdTargetDate').value = state.cdTarget;
+        document.getElementById('fyCdTarget').value = state.cdTarget;
+        document.getElementById('birthDate').value = state.birthDate;
+        document.getElementById('fyBirthDate').value = state.birthDate;
+        document.getElementById('lifeExpectancy').value = String(state.lifeExpectancy);
+        document.getElementById('fyExpectancy').value = String(state.lifeExpectancy);
+        document.getElementById('yOffsetSlider').value = state.yOffset;
+        document.getElementById('fyYOffsetSlider').value = state.yOffset;
+        document.getElementById('yOffsetVal').textContent = `${state.yOffset > 0 ? '+' : ''}${state.yOffset}%`;
+        document.getElementById('fyYOffsetVal').textContent = `${state.yOffset > 0 ? '+' : ''}${state.yOffset}%`;
+        document.getElementById('gridWidthSlider').value = state.gridWidthPct;
+        document.getElementById('gridWidthVal').textContent = `${state.gridWidthPct}%`;
+        document.getElementById('dimSlider').value = state.photoDim;
+        document.getElementById('fyDimSlider').value = state.photoDim;
+        document.getElementById('dimVal').textContent = `${state.photoDim}%`;
+        document.getElementById('fyDimVal').textContent = `${state.photoDim}%`;
+        document.getElementById('blurSlider').value = state.photoBlur;
+        document.getElementById('fyBlurSlider').value = state.photoBlur;
+        document.getElementById('blurVal').textContent = `${state.photoBlur}px`;
+        document.getElementById('fyBlurVal').textContent = `${state.photoBlur}px`;
+        document.getElementById('zoomSlider').value = state.photoZoom;
+        document.getElementById('zoomVal').textContent = `${state.photoZoom}%`;
+        document.getElementById('panYSlider').value = state.photoPanY;
+        document.getElementById('panYVal').textContent = `${state.photoPanY}%`;
+        document.getElementById('toggleInsightFY').classList.toggle('active', state.showInsightOnCanvas);
+        document.getElementById('toggleInsightST').classList.toggle('active', state.showInsightOnCanvas);
+        document.getElementById('mantraInput').value = state.customMantra;
+        document.getElementById('fontSelect').value = state.fontFamily;
+        document.getElementById('captionSelect').value = state.captionStyle;
+      }
+
+      // ============================================================
+      // 8. Time-Lapse Animation
+      // ============================================================
+      function stopAnimation() {
+        if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+        isAnimating = false;
+        state.cdPreviewProgress = null;
+        ['btnAnimateYear', 'btnAnimateCountdown', 'btnAnimateFY'].forEach(id => {
+          document.getElementById(id).classList.remove('playing');
+        });
+        document.getElementById('animateIcon').textContent = '▶';
+        document.getElementById('animateText').textContent = 'Play';
+        document.getElementById('animateCdIcon').textContent = '▶';
+        document.getElementById('animateCdText').textContent = 'Play';
+        document.getElementById('animateFYIcon').textContent = '▶';
+        document.getElementById('animateFYText').textContent = 'Play';
+      }
+
+      function toggleAnimation() {
+        if (isAnimating) { stopAnimation(); renderWallpaper(); return; }
+        if (state.mode === 'life') return;
+        isAnimating = true;
+        ['btnAnimateYear', 'btnAnimateCountdown', 'btnAnimateFY'].forEach(id => {
+          document.getElementById(id).classList.add('playing');
+        });
+        document.getElementById('animateIcon').textContent = '■';
+        document.getElementById('animateText').textContent = 'Stop';
+        document.getElementById('animateCdIcon').textContent = '■';
+        document.getElementById('animateCdText').textContent = 'Stop';
+        document.getElementById('animateFYIcon').textContent = '■';
+        document.getElementById('animateFYText').textContent = 'Stop';
+
+        const duration = state.mode === 'year' ? 3200 : 2600;
+        const startTime = performance.now();
+        const endDay = state.year === today.getFullYear() ? dayOfYear(today) : daysInYear(state.year);
+
+        function tick(now) {
+          if (!isAnimating) return;
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          if (state.mode === 'year') {
+            state.previewDayOverride = Math.max(1, Math.round(1 + eased * (endDay - 1)));
+            document.getElementById('yearDaySlider').value = String(state.previewDayOverride);
+          } else {
+            state.cdPreviewProgress = eased;
+          }
+          renderWallpaper();
+          if (t < 1) animFrameId = requestAnimationFrame(tick);
+          else { stopAnimation(); renderWallpaper(); }
+        }
+        animFrameId = requestAnimationFrame(tick);
+      }
+
+      // ============================================================
+      // 9. Onboarding Wizard Logic
+      // ============================================================
+      function openWizard() {
+        state.wizardStep = 1;
+        buildDeviceSelect(document.getElementById('wizModelSelect'), state.os, false);
+        const matchingDev = DEVICES.find(d => d.id === state.deviceId && d.os === state.os) || DEVICES.find(d => d.os === state.os);
+        document.getElementById('wizModelSelect').value = matchingDev.id;
+        document.getElementById('wizCdTarget').value = state.cdTarget;
+        document.getElementById('wizGoalTitle').value = state.goalTitle;
+        document.getElementById('wizBirthDate').value = state.birthDate;
+        document.getElementById('wizExpectancy').value = String(state.lifeExpectancy);
+        renderWizardStep();
+        document.getElementById('wizardOverlay').classList.add('open');
+      }
+
+      function closeWizard() {
+        document.getElementById('wizardOverlay').classList.remove('open');
+      }
+
+      function renderWizardStep() {
+        const s = state.wizardStep;
+        document.getElementById('wizStep1').classList.toggle('hidden', s !== 1);
+        document.getElementById('wizStep2').classList.toggle('hidden', s !== 2);
+        document.getElementById('wizStep3').classList.toggle('hidden', s !== 3);
+
+        document.getElementById('wizDot1').className = 'wiz-dot' + (s === 1 ? ' active' : s > 1 ? ' done' : '');
+        document.getElementById('wizDot2').className = 'wiz-dot' + (s === 2 ? ' active' : s > 2 ? ' done' : '');
+        document.getElementById('wizDot3').className = 'wiz-dot' + (s === 3 ? ' active' : '');
+        document.getElementById('wizStepLabel').textContent = `${s} / 3`;
+
+        document.getElementById('btnWizBack').style.visibility = s === 1 ? 'hidden' : 'visible';
+        document.getElementById('btnWizNext').textContent = s === 3 ? 'Craft My Wallpaper ✨' : 'Continue →';
+
+        document.getElementById('wizCountdownInputs').classList.toggle('hidden', state.mode !== 'countdown');
+        document.getElementById('wizLifeInputs').classList.toggle('hidden', state.mode !== 'life');
+      }
+
+      // ============================================================
+      // 10. Export, Mobile Save, Share & Shuffle
+      // ============================================================
+      function exportFilename() {
+        const slug = state.mode === 'year' ? state.year : state.mode === 'countdown' ? (state.goalTitle || 'goal').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 18) : 'life';
+        return `lockgrid-${slug}-${state.concept}-${state.deviceWidth}x${state.deviceHeight}.png`;
+      }
+
+      function handleDownload() {
+        renderWallpaper();
+        const name = exportFilename();
+        if (typeof canvas.toBlob === 'function') {
+          canvas.toBlob(blob => {
+            if (!blob) { fallbackDownload(name); return; }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            onExported();
+          }, 'image/png', 1.0);
+        } else fallbackDownload(name);
+      }
+
+      function fallbackDownload(name) {
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        onExported();
+      }
+
+      function onExported() {
+        state.downloadsCount++;
+        document.getElementById('downloadCountMeta').textContent = `Exported ${state.downloadsCount}×`;
+        showToast('HD wallpaper downloaded!');
+      }
+
+      async function handleMobileSave() {
+        renderWallpaper();
+        const name = exportFilename();
+        if (navigator.canShare && typeof canvas.toBlob === 'function') {
+          const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 1.0));
+          if (blob) {
+            const file = new File([blob], name, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              try {
+                await navigator.share({ files: [file], title: 'LockGrid Wallpaper' });
+                onExported();
+                return;
+              } catch (e) { if (e && e.name === 'AbortError') return; }
+            }
+          }
+        }
+        document.getElementById('savePreviewImg').src = canvas.toDataURL('image/png');
+        document.getElementById('saveModal').classList.add('open');
+      }
+
+      function handleSharePreset() {
+        const p = new URLSearchParams();
+        p.set('mode', state.mode);
+        p.set('concept', state.concept);
+        p.set('os', state.os);
+        p.set('dev', state.deviceId);
+        p.set('theme', state.themeId);
+        p.set('font', state.fontFamily);
+        p.set('y', String(state.yOffset));
+        const url = `${location.href.split('?')[0]}?${p.toString()}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Preset link copied!')).catch(() => showToast('Copy URL from address bar'));
+        } else {
+          history.replaceState({}, '', `?${p.toString()}`);
+          showToast('Preset URL updated');
+        }
+      }
+
+      function handleShuffle() {
+        const t = THEMES[Math.floor(Math.random() * THEMES.length)];
+        const c = CONCEPTS[Math.floor(Math.random() * CONCEPTS.length)];
+        const f = ['Inter', 'JetBrains Mono', 'Space Grotesk', 'Instrument Serif'];
+        state.concept = c.id;
+        state.fontFamily = f[Math.floor(Math.random() * f.length)];
+        applyTheme(t.id, false);
+        syncConceptUI();
+        document.getElementById('fontSelect').value = state.fontFamily;
+        requestRender();
+        showToast(`${c.fullName} · ${state.photoActive ? 'Custom Photo' : t.name}`);
+      }
+
+      // ============================================================
+      // 11. Event Binding
+      // ============================================================
+      function bindEvents() {
+        // Header
+        document.getElementById('btnOpenWizard').addEventListener('click', openWizard);
+        document.getElementById('btnChangeSetup').addEventListener('click', openWizard);
+        document.getElementById('btnRandomize').addEventListener('click', handleShuffle);
+        document.getElementById('btnSharePreset').addEventListener('click', handleSharePreset);
+        document.getElementById('btnGuide').addEventListener('click', () => document.getElementById('guideModal').classList.add('open'));
+
+        // Modals close
+        document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.closeModal).classList.remove('open')));
+        document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); }));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); });
+
+        // Photo Upload
+        document.getElementById('photoUploadInput').addEventListener('change', e => {
+          if (e.target.files && e.target.files[0]) handlePhotoFile(e.target.files[0]);
+        });
+        document.getElementById('btnUploadPhotoST').addEventListener('click', () => document.getElementById('photoUploadInput').click());
+        document.getElementById('btnWizUploadPhoto').addEventListener('click', () => {
+          document.querySelectorAll('[data-wiz-vibe]').forEach(x => x.classList.remove('active'));
+          document.getElementById('btnWizUploadPhoto').classList.add('active');
+          document.getElementById('photoUploadInput').click();
+        });
+        document.getElementById('btnRemovePhotoFY').addEventListener('click', clearPhoto);
+        document.getElementById('btnRemovePhotoST').addEventListener('click', clearPhoto);
+
+        // Preview Toolbar
+        document.getElementById('toggleOSQuick').addEventListener('click', () => {
+          state.os = state.os === 'ios' ? 'android' : 'ios';
+          const fallback = DEVICES.find(d => d.os === state.os && d.id !== state.deviceId);
+          if (fallback) applyDeviceById(fallback.id);
+          else syncOSUI();
+        });
+        document.getElementById('toggleLockUI').addEventListener('click', function () {
+          state.showLockUI = !state.showLockUI;
+          this.classList.toggle('active', state.showLockUI);
+          lockOverlay.classList.toggle('hidden-ui', !state.showLockUI);
+        });
+        document.getElementById('toggleWidgets').addEventListener('click', function () {
+          state.showWidgets = !state.showWidgets;
+          this.classList.toggle('active', state.showWidgets);
+          document.getElementById('iosWidgets').classList.toggle('hidden-widgets', !state.showWidgets);
+          document.getElementById('androidWidgets').classList.toggle('hidden-widgets', !state.showWidgets);
+        });
+        document.getElementById('toggleLiveClock').addEventListener('click', function () {
+          state.useLiveClock = !state.useLiveClock;
+          this.classList.toggle('active', state.useLiveClock);
+          updateClockOverlay();
+        });
+
+        // Deck Tabs & Subtabs
+        document.querySelectorAll('.deck-mode-tab').forEach(b => b.addEventListener('click', () => setDeckTab(b.dataset.deck)));
+        document.querySelectorAll('.subtab-btn').forEach(b => b.addEventListener('click', () => setStudioSubtab(b.dataset.subtab)));
+        document.getElementById('btnGoFullStudio').addEventListener('click', () => setDeckTab('studio'));
+
+        // Mode & Settings
+        document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+        ['yearSelect', 'fyYearSelect'].forEach(id => {
+          document.getElementById(id).addEventListener('change', e => {
+            stopAnimation();
+            state.year = Number(e.target.value);
+            state.previewDayOverride = state.year === today.getFullYear() ? dayOfYear(today) : Math.min(daysInYear(state.year), state.previewDayOverride);
+            syncInputsFromState();
+            requestRender();
+          });
+        });
+
+        document.querySelectorAll('[data-year-layout]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.yearLayout = btn.dataset.yearLayout;
+            document.querySelectorAll('[data-year-layout]').forEach(b => b.classList.toggle('active', b === btn));
+            requestRender();
+          });
+        });
+
+        document.getElementById('yearDaySlider').addEventListener('input', e => {
+          stopAnimation();
+          state.previewDayOverride = Number(e.target.value);
+          requestRender();
+        });
+
+        ['btnAnimateYear', 'btnAnimateCountdown', 'btnAnimateFY'].forEach(id => {
+          document.getElementById(id).addEventListener('click', toggleAnimation);
+        });
+
+        ['goalTitle', 'fyGoalTitle'].forEach(id => {
+          document.getElementById(id).addEventListener('input', e => {
+            state.goalTitle = e.target.value;
+            document.getElementById('goalTitle').value = state.goalTitle;
+            document.getElementById('fyGoalTitle').value = state.goalTitle;
+            updateProfilePill();
+            requestRender();
+          });
+        });
+
+        document.getElementById('cdStartDate').addEventListener('change', e => { state.cdStart = e.target.value; requestRender(); });
+        ['cdTargetDate', 'fyCdTarget'].forEach(id => {
+          document.getElementById(id).addEventListener('change', e => {
+            state.cdTarget = e.target.value;
+            document.getElementById('cdTargetDate').value = state.cdTarget;
+            document.getElementById('fyCdTarget').value = state.cdTarget;
+            requestRender();
+          });
+        });
+
+        document.querySelectorAll('[data-cd-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const days = Number(btn.dataset.cdPreset);
+            const s = getTodayLocal();
+            state.cdStart = formatDateISO(s);
+            state.cdTarget = formatDateISO(addDays(s, days));
+            if (days === 75) state.goalTitle = '75 HARD';
+            else if (days === 30) state.goalTitle = '30-DAY SPRINT';
+            else if (days === 90) state.goalTitle = '90-DAY LOCK IN';
+            syncInputsFromState();
+            updateProfilePill();
+            requestRender();
+          });
+        });
+
+        ['birthDate', 'fyBirthDate'].forEach(id => {
+          document.getElementById(id).addEventListener('change', e => {
+            state.birthDate = e.target.value;
+            document.getElementById('birthDate').value = state.birthDate;
+            document.getElementById('fyBirthDate').value = state.birthDate;
+            requestRender();
+          });
+        });
+
+        ['lifeExpectancy', 'fyExpectancy'].forEach(id => {
+          document.getElementById(id).addEventListener('change', e => {
+            state.lifeExpectancy = Number(e.target.value);
+            document.getElementById('lifeExpectancy').value = String(state.lifeExpectancy);
+            document.getElementById('fyExpectancy').value = String(state.lifeExpectancy);
+            requestRender();
+          });
+        });
+
+        document.getElementById('toggleAgeLabels').addEventListener('click', function () {
+          state.showAgeLabels = !state.showAgeLabels;
+          this.classList.toggle('active', state.showAgeLabels);
+          requestRender();
+        });
+
+        // Insights & Mantra
+        ['btnNextInsightFY', 'btnNextInsightST'].forEach(id => {
+          document.getElementById(id).addEventListener('click', () => {
+            state.insightIndex += 1;
+            state.customMantra = '';
+            document.getElementById('mantraInput').value = '';
+            requestRender();
+          });
+        });
+        ['toggleInsightFY', 'toggleInsightST'].forEach(id => {
+          document.getElementById(id).addEventListener('click', () => {
+            state.showInsightOnCanvas = !state.showInsightOnCanvas;
+            document.getElementById('toggleInsightFY').classList.toggle('active', state.showInsightOnCanvas);
+            document.getElementById('toggleInsightST').classList.toggle('active', state.showInsightOnCanvas);
+            requestRender();
+          });
+        });
+        document.getElementById('mantraInput').addEventListener('input', e => {
+          state.customMantra = e.target.value;
+          requestRender();
+        });
+
+        // Concept & Style
+        document.querySelectorAll('[data-dot-shape]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.dotShape = btn.dataset.dotShape;
+            document.querySelectorAll('[data-dot-shape]').forEach(b => b.classList.toggle('active', b === btn));
+            requestRender();
+          });
+        });
+        document.getElementById('fontSelect').addEventListener('change', e => { state.fontFamily = e.target.value; requestRender(); });
+        document.getElementById('captionSelect').addEventListener('change', e => { state.captionStyle = e.target.value; requestRender(); });
+
+        // Photo Sliders (synced between For You & Studio)
+        ['dimSlider', 'fyDimSlider'].forEach(id => {
+          document.getElementById(id).addEventListener('input', e => {
+            state.photoDim = Number(e.target.value);
+            document.getElementById('dimSlider').value = state.photoDim;
+            document.getElementById('fyDimSlider').value = state.photoDim;
+            document.getElementById('dimVal').textContent = `${state.photoDim}%`;
+            document.getElementById('fyDimVal').textContent = `${state.photoDim}%`;
+            requestRender();
+          });
+        });
+        ['blurSlider', 'fyBlurSlider'].forEach(id => {
+          document.getElementById(id).addEventListener('input', e => {
+            state.photoBlur = Number(e.target.value);
+            photoBufferDirty = true;
+            document.getElementById('blurSlider').value = state.photoBlur;
+            document.getElementById('fyBlurSlider').value = state.photoBlur;
+            document.getElementById('blurVal').textContent = `${state.photoBlur}px`;
+            document.getElementById('fyBlurVal').textContent = `${state.photoBlur}px`;
+            requestRender();
+          });
+        });
+        document.getElementById('zoomSlider').addEventListener('input', e => {
+          state.photoZoom = Number(e.target.value);
+          photoBufferDirty = true;
+          document.getElementById('zoomVal').textContent = `${state.photoZoom}%`;
+          requestRender();
+        });
+        document.getElementById('panYSlider').addEventListener('input', e => {
+          state.photoPanY = Number(e.target.value);
+          photoBufferDirty = true;
+          document.getElementById('panYVal').textContent = `${state.photoPanY}%`;
+          requestRender();
+        });
+
+        // Theme fine-tune
+        document.getElementById('accentPicker').addEventListener('input', e => { state.accent = e.target.value; syncAccentUI(); requestRender(); });
+        document.querySelectorAll('[data-color-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.colorMode = btn.dataset.colorMode;
+            document.querySelectorAll('[data-color-mode]').forEach(b => b.classList.toggle('active', b === btn));
+            requestRender();
+          });
+        });
+        document.getElementById('baseBgPicker').addEventListener('input', e => {
+          state.baseBg = e.target.value;
+          document.getElementById('baseBgHex').textContent = state.baseBg.toUpperCase();
+          requestRender();
+        });
+        document.getElementById('meshSlider').addEventListener('input', e => {
+          state.meshIntensity = Number(e.target.value);
+          document.getElementById('meshVal').textContent = `${state.meshIntensity}%`;
+          requestRender();
+        });
+        document.getElementById('grainSlider').addEventListener('input', e => {
+          state.grainAmount = Number(e.target.value);
+          document.getElementById('grainVal').textContent = `${state.grainAmount}%`;
+          requestRender();
+        });
+
+        // Device & Layout
+        document.querySelectorAll('[data-os]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.os = btn.dataset.os;
+            const d = DEVICES.find(x => x.os === state.os);
+            if (d) applyDeviceById(d.id);
+          });
+        });
+        document.getElementById('deviceSelect').addEventListener('change', e => applyDeviceById(e.target.value));
+        ['customW', 'customH'].forEach(id => {
+          document.getElementById(id).addEventListener('change', () => {
+            if (state.deviceId !== 'custom') return;
+            const w = Math.max(500, Math.min(3000, Number(document.getElementById('customW').value) || 1179));
+            const h = Math.max(500, Math.min(3500, Number(document.getElementById('customH').value) || 2556));
+            state.deviceWidth = w;
+            state.deviceHeight = h;
+            phoneFrame.style.aspectRatio = `${w} / ${h}`;
+            resolutionBadge.textContent = `${w} × ${h} · PNG`;
+            photoBufferDirty = true;
+            requestRender();
+          });
+        });
+        ['yOffsetSlider', 'fyYOffsetSlider'].forEach(id => {
+          document.getElementById(id).addEventListener('input', e => {
+            state.yOffset = Number(e.target.value);
+            document.getElementById('yOffsetSlider').value = state.yOffset;
+            document.getElementById('fyYOffsetSlider').value = state.yOffset;
+            const txt = `${state.yOffset > 0 ? '+' : ''}${state.yOffset}%`;
+            document.getElementById('yOffsetVal').textContent = txt;
+            document.getElementById('fyYOffsetVal').textContent = txt;
+            requestRender();
+          });
+        });
+        document.getElementById('gridWidthSlider').addEventListener('input', e => {
+          state.gridWidthPct = Number(e.target.value);
+          document.getElementById('gridWidthVal').textContent = `${state.gridWidthPct}%`;
+          requestRender();
+        });
+
+        // Wizard interactions
+        document.getElementById('btnWizardSkip').addEventListener('click', () => {
+          closeWizard();
+          setDeckTab('studio');
+          showToast('Opened Full Studio with all controls');
+        });
+        document.querySelectorAll('[data-wiz-os]').forEach(card => {
+          card.addEventListener('click', () => {
+            state.os = card.dataset.wizOs;
+            buildDeviceSelect(document.getElementById('wizModelSelect'), state.os, false);
+            const first = DEVICES.find(d => d.os === state.os);
+            if (first) {
+              document.getElementById('wizModelSelect').value = first.id;
+              applyDeviceById(first.id);
+            }
+            syncOSUI();
+          });
+        });
+        document.getElementById('wizModelSelect').addEventListener('change', e => applyDeviceById(e.target.value));
+        document.querySelectorAll('[data-wiz-mode]').forEach(card => {
+          card.addEventListener('click', () => {
+            setMode(card.dataset.wizMode);
+            renderWizardStep();
+          });
+        });
+        document.querySelectorAll('[data-wiz-cd]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const days = Number(btn.dataset.wizCd);
+            const s = getTodayLocal();
+            state.cdStart = formatDateISO(s);
+            state.cdTarget = formatDateISO(addDays(s, days));
+            document.getElementById('wizCdTarget').value = state.cdTarget;
+            if (days === 75) state.goalTitle = '75 HARD';
+            else if (days === 30) state.goalTitle = '30-DAY SPRINT';
+            else if (days === 90) state.goalTitle = '90-DAY LOCK IN';
+            else if (days === 180) state.goalTitle = '6-MONTH FOCUS';
+            document.getElementById('wizGoalTitle').value = state.goalTitle;
+            syncInputsFromState();
+            requestRender();
+          });
+        });
+        document.getElementById('wizGoalTitle').addEventListener('input', e => {
+          state.goalTitle = e.target.value;
+          syncInputsFromState();
+          requestRender();
+        });
+        document.getElementById('wizCdTarget').addEventListener('change', e => {
+          state.cdTarget = e.target.value;
+          syncInputsFromState();
+          requestRender();
+        });
+        document.getElementById('wizBirthDate').addEventListener('change', e => {
+          state.birthDate = e.target.value;
+          syncInputsFromState();
+          requestRender();
+        });
+        document.getElementById('wizExpectancy').addEventListener('change', e => {
+          state.lifeExpectancy = Number(e.target.value);
+          syncInputsFromState();
+          requestRender();
+        });
+        document.querySelectorAll('[data-wiz-vibe]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-wiz-vibe]').forEach(b => b.classList.remove('active'));
+            document.getElementById('btnWizUploadPhoto').classList.remove('active');
+            btn.classList.add('active');
+            applyTheme(btn.dataset.wizVibe, true);
+          });
+        });
+        document.getElementById('btnWizBack').addEventListener('click', () => {
+          if (state.wizardStep > 1) { state.wizardStep--; renderWizardStep(); }
+        });
+        document.getElementById('btnWizNext').addEventListener('click', () => {
+          if (state.wizardStep < 3) {
+            state.wizardStep++;
+            renderWizardStep();
+          } else {
+            closeWizard();
+            setDeckTab('foryou');
+            syncInputsFromState();
+            updateProfilePill();
+            requestRender();
+            const d = computeModeData();
+            const devLabel = state.os === 'ios' ? 'iPhone' : 'Android';
+            showToast(`Tailored for your ${devLabel} · ${d.leftCount.toLocaleString()} ${d.unitWord.toLowerCase()} left`);
+          }
+        });
+
+        // Export
+        document.getElementById('btnDownload').addEventListener('click', handleDownload);
+        document.getElementById('btnMobileSave').addEventListener('click', handleMobileSave);
+      }
+
+      // ============================================================
+      // 12. Boot
+      // ============================================================
+      function init() {
+        buildDeviceSelect(document.getElementById('deviceSelect'), null, true);
+        buildConceptGrids();
+        buildThemeUI();
+        buildAccentSwatches();
+
+        // Parse shared URL presets
+        const p = new URLSearchParams(location.search);
+        const hasPreset = p.has('mode') || p.has('concept') || p.has('theme');
+        if (p.get('os') === 'android' || p.get('os') === 'ios') state.os = p.get('os');
+        if (p.get('dev')) applyDeviceById(p.get('dev'));
+        else applyDeviceById(state.os === 'ios' ? 'ip15p' : 's24u');
+        if (['year', 'countdown', 'life'].includes(p.get('mode'))) state.mode = p.get('mode');
+        if (CONCEPTS.some(c => c.id === p.get('concept'))) state.concept = p.get('concept');
+        if (THEMES.some(t => t.id === p.get('theme'))) applyTheme(p.get('theme'), true);
+        if (p.get('font')) state.fontFamily = p.get('font');
+        if (p.get('y') !== null && !isNaN(Number(p.get('y')))) state.yOffset = Number(p.get('y'));
+
+        bindEvents();
+        updateClockOverlay();
+        syncOSUI();
+        syncConceptUI();
+        syncAccentUI();
+        syncPhotoUI();
+        setMode(state.mode);
+        syncInputsFromState();
+        renderWallpaper();
+
+        // Show personalized onboarding on fresh visit (skip if shared URL preset)
+        if (!hasPreset) {
+          openWizard();
+        } else {
+          setDeckTab('foryou');
+        }
+
+        setInterval(() => { if (state.useLiveClock) updateClockOverlay(); }, 15000);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => requestRender());
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
