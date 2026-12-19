@@ -19,6 +19,21 @@
   <!-- Favicons (Inline Data URI for file:// + fallback SVG) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Ccircle cx='19' cy='19' r='5' fill='%23f4f4f5'/%3E%3Ccircle cx='32' cy='19' r='5' fill='%23f4f4f5'/%3E%3Ccircle cx='45' cy='19' r='5' fill='%23f4f4f5'/%3E%3Ccircle cx='19' cy='32' r='5' fill='%23f4f4f5'/%3E%3Ccircle cx='32' cy='32' r='7.5' fill='none' stroke='%2310b981' stroke-width='1.8' opacity='.6'/%3E%3Ccircle cx='32' cy='32' r='4.8' fill='%2310b981'/%3E%3Ccircle cx='45' cy='32' r='5' fill='%233f3f46'/%3E%3Ccircle cx='19' cy='45' r='5' fill='%233f3f46'/%3E%3Ccircle cx='32' cy='45' r='5' fill='%2327272a'/%3E%3Ccircle cx='45' cy='45' r='5' fill='%2327272a'/%3E%3C/svg%3E">
   <link rel="alternate icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LockGrid">
+
+  <!-- Vercel Web Analytics (loaded only over http/https so file:// stays clean) -->
+  <script>
+    if (location.protocol.startsWith('http')) {
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      var s = document.createElement('script');
+      s.defer = true;
+      s.src = '/_vercel/insights/script.js';
+      document.head.appendChild(s);
+    }
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1946,6 +1961,126 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Auto-Update Modal & CTA */
+    .btn-auto-cta {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      background: rgba(16, 185, 129, 0.1);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .btn-auto-cta:hover {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #fff;
+    }
+
+    .auto-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 11px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .auto-tab-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .auto-tab-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .auto-url-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .auto-url-row {
+      display: flex;
+      gap: 7px;
+      align-items: stretch;
+    }
+
+    .auto-url-input {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--font-mono) !important;
+      font-size: 11px !important;
+      padding: 8px 10px !important;
+      color: #d1fae5 !important;
+      background: rgba(8, 8, 12, 0.96) !important;
+    }
+
+    .auto-copy-btn {
+      flex-shrink: 0;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: none;
+      background: #10b981;
+      color: #042f2e;
+      font-size: 12px;
+      font-weight: 700;
+      transition: filter 0.15s ease;
+    }
+
+    .auto-copy-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .auto-local-note {
+      font-size: 11px;
+      line-height: 1.4;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .auto-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .auto-check-row input[type="checkbox"] {
+      accent-color: #10b981;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
     /* Mobile-Only Toolbar Helper */
     .mobile-only-btn {
       display: none;
@@ -2463,13 +2598,11 @@
         <span class="hide-sm">Share</span>
       </button>
 
-      <button type="button" class="btn-ghost" id="btnGuide" title="Save and automate guide">
+      <button type="button" class="btn-ghost accent-outline" id="btnGuide" title="Set up daily auto-update">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
         </svg>
-        <span class="hide-sm">Guide</span>
+        <span class="hide-sm">Auto-Update</span>
       </button>
     </div>
   </header>
@@ -3104,6 +3237,7 @@
             <span>Mobile Save</span>
           </button>
         </div>
+        <button type="button" class="btn-auto-cta" id="btnAutoUpdateBar">⚡ Set Up Daily Auto-Update (Free)</button>
         <div class="export-footnote">
           <span>Zero watermark · 100% private</span>
           <span id="downloadCountMeta">Ready to export</span>
@@ -3269,39 +3403,80 @@
     </div>
   </div>
 
-  <!-- Guide Modal -->
+  <!-- Interactive Daily Auto-Update Modal (OS-Aware) -->
   <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 class="modal-title" id="guideTitle">How to Save &amp; Auto-Update</h3>
-        <button type="button" class="modal-close" data-close-modal="guideModal">&times;</button>
+        <h3 class="modal-title" id="guideTitle">⚡ Daily Auto-Update</h3>
+        <button type="button" class="modal-close" data-close-modal="guideModal" aria-label="Close">&times;</button>
       </div>
-      <div class="guide-step">
-        <div class="guide-num">1</div>
-        <div class="guide-body">
-          <h4>Inside Instagram or TikTok?</h4>
-          <p>Tap <strong>Mobile Save</strong>, press &amp; hold the wallpaper image, and pick <strong>Save to Photos</strong>.</p>
+
+      <div class="auto-tabs" role="tablist">
+        <button type="button" class="auto-tab-btn active" data-auto-os="ios">iPhone (iOS Shortcuts)</button>
+        <button type="button" class="auto-tab-btn" data-auto-os="android">Android (Auto / App)</button>
+      </div>
+
+      <div class="auto-url-wrap">
+        <div class="field-label">
+          <span>Your Live Wallpaper Link</span>
+          <span class="field-value" id="autoTzBadge">UTC</span>
+        </div>
+        <div class="auto-url-row">
+          <input type="text" id="autoUpdateUrl" class="auto-url-input" readonly value="">
+          <button type="button" class="auto-copy-btn" id="btnCopyAutoUrl">Copy</button>
+        </div>
+        <label class="auto-check-row">
+          <input type="checkbox" id="chkTransparentOverlay">
+          <span>Transparent Overlay Mode (for your own Gallery Photo)</span>
+        </label>
+        <div id="autoTransparentTip" class="hidden" style="font-size:11px;color:#6ee7b7;line-height:1.4;">
+          Tip: In Shortcuts, use <strong>Overlay Image</strong> to layer this transparent grid on top of your private photo — your photo never leaves your phone.
+        </div>
+        <div id="autoLocalNote" class="auto-local-note hidden">
+          Local preview (<code>file://</code>): Once deployed on Vercel, this box automatically uses your live domain.
         </div>
       </div>
-      <div class="guide-step">
-        <div class="guide-num">2</div>
-        <div class="guide-body">
-          <h4>Private Gallery Photos</h4>
-          <p>When you upload a photo from your gallery, it stays strictly inside your browser memory and is never sent to any server.</p>
+
+      <!-- iOS Instructions -->
+      <div id="autoStepsIOS">
+        <div class="guide-step">
+          <div class="guide-num">1</div>
+          <div class="guide-body">
+            <h4>Copy Your Live Link Above</h4>
+            <p>This link returns a fresh high-res PNG every midnight using your exact settings and local timezone.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-num">2</div>
+          <div class="guide-body">
+            <h4>Create a Daily Automation</h4>
+            <p>Open <strong>Shortcuts</strong> → <strong>Automation</strong> → <strong>+</strong> → <strong>Time of Day</strong> (<code>00:05</code>, Daily, <strong>Run Immediately</strong>).</p>
+          </div>
+        </div>
+        <div class="guide-step" style="margin-bottom:0;">
+          <div class="guide-num">3</div>
+          <div class="guide-body">
+            <h4>Add Two Actions</h4>
+            <p><strong>Get Contents of URL</strong> (paste link) → <strong>Set Wallpaper Photo</strong> (Lock Screen). Tap the arrow and turn <strong>OFF</strong> <em>Show Preview</em> &amp; <em>Crop to Subject</em>.</p>
+          </div>
         </div>
       </div>
-      <div class="guide-step">
-        <div class="guide-num">3</div>
-        <div class="guide-body">
-          <h4>Clean Clock Alignment</h4>
-          <p>Switch between <strong>iOS</strong> and <strong>Android</strong> mockups to check safe zones. The phone frame and clock are never baked into the exported PNG.</p>
+
+      <!-- Android Instructions -->
+      <div id="autoStepsAndroid" class="hidden">
+        <div class="guide-step">
+          <div class="guide-num">A</div>
+          <div class="guide-body">
+            <h4>Full Midnight Automation (MacroDroid — Free)</h4>
+            <p>Install <strong>MacroDroid</strong> → Trigger: <strong>Day/Time (00:05)</strong> → Action: <strong>HTTP Request / Download</strong> your Live Link above → <strong>Set Wallpaper (Lock Screen)</strong>.</p>
+          </div>
         </div>
-      </div>
-      <div class="guide-step" style="margin-bottom:0;">
-        <div class="guide-num">4</div>
-        <div class="guide-body">
-          <h4>Daily Auto-Update (iOS Shortcuts)</h4>
-          <p>Create an automation at <strong>00:01 AM</strong> running <em>Set Wallpaper Photo</em> (disable Crop to Subject &amp; Show Preview).</p>
+        <div class="guide-step" style="margin-bottom:0;">
+          <div class="guide-num">B</div>
+          <div class="guide-body">
+            <h4>Zero-App 1-Tap Morning Update</h4>
+            <p>Tap your browser menu → <strong>Add to Home Screen</strong>. LockGrid remembers all your settings offline and updates the date automatically every day you open it.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -4513,6 +4688,7 @@
       }
 
       function renderWallpaper() {
+        scheduleSavePrefs();
         const W = state.deviceWidth;
         const H = state.deviceHeight;
         if (canvas.width !== W || canvas.height !== H) {
@@ -5140,6 +5316,141 @@
       }
 
       // ============================================================
+      // 10.5. Persistence (localStorage) & Auto-Update URL Builder
+      // ============================================================
+      const STORAGE_KEY = 'lockgrid_v26_prefs';
+      let savePrefsTimer = null;
+      let bootComplete = false;
+      let autoModalOs = 'ios';
+
+      function savePrefsNow(wizardCompleted = null) {
+        try {
+          const existing = loadPrefs() || {};
+          const payload = {
+            os: state.os,
+            deviceId: state.deviceId,
+            deviceWidth: state.deviceWidth,
+            deviceHeight: state.deviceHeight,
+            mode: state.mode,
+            year: state.year,
+            yearLayout: state.yearLayout,
+            goalTitle: state.goalTitle,
+            cdStart: state.cdStart,
+            cdTarget: state.cdTarget,
+            birthDate: state.birthDate,
+            lifeExpectancy: state.lifeExpectancy,
+            showAgeLabels: state.showAgeLabels,
+            concept: state.concept,
+            dotShape: state.dotShape,
+            fontFamily: state.fontFamily,
+            captionStyle: state.captionStyle,
+            themeId: state.themeId,
+            baseBg: state.baseBg,
+            accent: state.accent,
+            colorMode: state.colorMode,
+            meshIntensity: state.meshIntensity,
+            grainAmount: state.grainAmount,
+            showInsightOnCanvas: state.showInsightOnCanvas,
+            customMantra: state.customMantra,
+            yOffset: state.yOffset,
+            gridWidthPct: state.gridWidthPct,
+            wizardCompleted: wizardCompleted !== null ? wizardCompleted : Boolean(existing.wizardCompleted)
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch {
+          // Ignore storage errors (private mode / blocked storage)
+        }
+      }
+
+      function scheduleSavePrefs() {
+        if (!bootComplete) return;
+        clearTimeout(savePrefsTimer);
+        savePrefsTimer = setTimeout(() => savePrefsNow(), 350);
+      }
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function buildAutoUpdateUrl() {
+        const isHttp = location.protocol.startsWith('http');
+        const origin = isHttp ? location.origin : 'https://your-lockgrid.vercel.app';
+        const tz = (() => {
+          try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; }
+          catch { return 'UTC'; }
+        })();
+        const transparent = document.getElementById('chkTransparentOverlay').checked;
+        const p = new URLSearchParams();
+        p.set('tz', tz);
+        p.set('w', String(state.deviceWidth));
+        p.set('h', String(state.deviceHeight));
+        p.set('mode', state.mode);
+        if (state.mode === 'year') {
+          p.set('year', String(state.year));
+          p.set('yl', state.yearLayout);
+        } else if (state.mode === 'countdown') {
+          p.set('goal', state.goalTitle);
+          p.set('s', state.cdStart);
+          p.set('t', state.cdTarget);
+        } else {
+          p.set('b', state.birthDate);
+          p.set('exp', String(state.lifeExpectancy));
+          p.set('age', state.showAgeLabels ? '1' : '0');
+        }
+        p.set('concept', state.concept);
+        if (state.concept === 'matrix') p.set('shape', state.dotShape);
+        p.set('theme', state.themeId);
+        p.set('bg', state.baseBg.replace('#', ''));
+        p.set('accent', state.accent.replace('#', ''));
+        p.set('cm', state.colorMode);
+        p.set('mesh', String(state.meshIntensity));
+        p.set('font', state.fontFamily);
+        p.set('y', String(state.yOffset));
+        p.set('gw', String(state.gridWidthPct));
+        p.set('cap', state.captionStyle);
+        p.set('ins', state.showInsightOnCanvas ? '1' : '0');
+        if (state.customMantra.trim()) p.set('m', state.customMantra.trim());
+        if (transparent) {
+          p.set('transparent', '1');
+          p.set('dim', String(state.photoDim));
+        }
+        return { url: `${origin}/api/wallpaper?${p.toString()}`, tz, isHttp };
+      }
+
+      function syncAutoModalOs(os) {
+        autoModalOs = os === 'android' ? 'android' : 'ios';
+        document.querySelectorAll('[data-auto-os]').forEach(b => {
+          b.classList.toggle('active', b.dataset.autoOs === autoModalOs);
+        });
+        document.getElementById('autoStepsIOS').classList.toggle('hidden', autoModalOs !== 'ios');
+        document.getElementById('autoStepsAndroid').classList.toggle('hidden', autoModalOs !== 'android');
+      }
+
+      function refreshAutoUpdateModal() {
+        const transparent = document.getElementById('chkTransparentOverlay').checked;
+        const { url, tz, isHttp } = buildAutoUpdateUrl();
+        document.getElementById('autoUpdateUrl').value = url;
+        document.getElementById('autoTzBadge').textContent = tz;
+        document.getElementById('autoLocalNote').classList.toggle('hidden', isHttp);
+        document.getElementById('autoTransparentTip').classList.toggle('hidden', !transparent);
+      }
+
+      function openAutoUpdateModal() {
+        document.getElementById('chkTransparentOverlay').checked = state.photoActive;
+        syncAutoModalOs(state.os);
+        refreshAutoUpdateModal();
+        document.getElementById('guideModal').classList.add('open');
+        updatePipVisibility();
+      }
+
+      // ============================================================
       // 11. Event Binding
       // ============================================================
       function bindEvents() {
@@ -5148,9 +5459,30 @@
         document.getElementById('btnChangeSetup').addEventListener('click', openWizard);
         document.getElementById('btnRandomize').addEventListener('click', handleShuffle);
         document.getElementById('btnSharePreset').addEventListener('click', handleSharePreset);
-        document.getElementById('btnGuide').addEventListener('click', () => {
-          document.getElementById('guideModal').classList.add('open');
-          updatePipVisibility();
+        document.getElementById('btnGuide').addEventListener('click', openAutoUpdateModal);
+        document.getElementById('btnAutoUpdateBar').addEventListener('click', openAutoUpdateModal);
+        document.querySelectorAll('[data-auto-os]').forEach(b => {
+          b.addEventListener('click', () => syncAutoModalOs(b.dataset.autoOs));
+        });
+        document.getElementById('chkTransparentOverlay').addEventListener('change', refreshAutoUpdateModal);
+        document.getElementById('btnCopyAutoUrl').addEventListener('click', () => {
+          const input = document.getElementById('autoUpdateUrl');
+          const url = input.value;
+          const btn = document.getElementById('btnCopyAutoUrl');
+          const markCopied = () => {
+            btn.textContent = 'Copied!';
+            showToast('Live wallpaper link copied!');
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(markCopied).catch(() => {
+              input.select();
+              try { document.execCommand('copy'); markCopied(); } catch { showToast('Select & copy the link'); }
+            });
+          } else {
+            input.select();
+            try { document.execCommand('copy'); markCopied(); } catch { showToast('Select & copy the link'); }
+          }
         });
 
         // Modals close
@@ -5486,6 +5818,7 @@
 
         // Wizard interactions
         document.getElementById('btnWizardSkip').addEventListener('click', () => {
+          savePrefsNow(true);
           closeWizard();
           setDeckTab('studio');
           showToast('Opened Full Studio with all controls');
@@ -5561,6 +5894,7 @@
             state.wizardStep++;
             renderWizardStep();
           } else {
+            savePrefsNow(true);
             closeWizard();
             setDeckTab('foryou');
             syncInputsFromState();
@@ -5586,12 +5920,56 @@
         buildThemeUI();
         buildAccentSwatches();
 
-        // Parse shared URL presets
+        // Restore saved preferences from localStorage (always keep date live at today)
+        const saved = loadPrefs();
+        const wizardDone = Boolean(saved && saved.wizardCompleted);
+        if (saved) {
+          if (saved.os === 'ios' || saved.os === 'android') state.os = saved.os;
+          if (saved.deviceId) state.deviceId = saved.deviceId;
+          if (Number.isFinite(saved.deviceWidth)) state.deviceWidth = saved.deviceWidth;
+          if (Number.isFinite(saved.deviceHeight)) state.deviceHeight = saved.deviceHeight;
+          if (['year', 'countdown', 'life'].includes(saved.mode)) state.mode = saved.mode;
+          if (Number.isFinite(saved.year)) state.year = saved.year;
+          if (saved.yearLayout === 'balanced' || saved.yearLayout === 'months') state.yearLayout = saved.yearLayout;
+          if (typeof saved.goalTitle === 'string') state.goalTitle = saved.goalTitle;
+          if (typeof saved.cdStart === 'string') state.cdStart = saved.cdStart;
+          if (typeof saved.cdTarget === 'string') state.cdTarget = saved.cdTarget;
+          if (typeof saved.birthDate === 'string') state.birthDate = saved.birthDate;
+          if ([75, 80, 85, 90].includes(Number(saved.lifeExpectancy))) state.lifeExpectancy = Number(saved.lifeExpectancy);
+          if (typeof saved.showAgeLabels === 'boolean') state.showAgeLabels = saved.showAgeLabels;
+          if (CONCEPTS.some(c => c.id === saved.concept)) state.concept = saved.concept;
+          if (['circle', 'squircle', 'pill', 'diamond'].includes(saved.dotShape)) state.dotShape = saved.dotShape;
+          if (typeof saved.fontFamily === 'string') state.fontFamily = saved.fontFamily;
+          if (['minimal', 'days', 'percent', 'hidden'].includes(saved.captionStyle)) state.captionStyle = saved.captionStyle;
+          if (THEMES.some(t => t.id === saved.themeId)) state.themeId = saved.themeId;
+          if (typeof saved.baseBg === 'string') state.baseBg = saved.baseBg;
+          if (typeof saved.accent === 'string') state.accent = saved.accent;
+          if (saved.colorMode === 'mono' || saved.colorMode === 'accent') state.colorMode = saved.colorMode;
+          if (Number.isFinite(saved.meshIntensity)) state.meshIntensity = saved.meshIntensity;
+          if (Number.isFinite(saved.grainAmount)) state.grainAmount = saved.grainAmount;
+          if (typeof saved.showInsightOnCanvas === 'boolean') state.showInsightOnCanvas = saved.showInsightOnCanvas;
+          if (typeof saved.customMantra === 'string') state.customMantra = saved.customMantra;
+          if (Number.isFinite(saved.yOffset)) state.yOffset = saved.yOffset;
+          if (Number.isFinite(saved.gridWidthPct)) state.gridWidthPct = saved.gridWidthPct;
+          // Always recalculate today's real day on return visit
+          if (state.year === today.getFullYear()) state.previewDayOverride = dayOfYear(today);
+        }
+
+        // Parse shared URL presets (overrides saved prefs)
         const p = new URLSearchParams(location.search);
         const hasPreset = p.has('mode') || p.has('concept') || p.has('theme');
         if (p.get('os') === 'android' || p.get('os') === 'ios') state.os = p.get('os');
         if (p.get('dev')) applyDeviceById(p.get('dev'));
-        else applyDeviceById(state.os === 'ios' ? 'ip15p' : 's24u');
+        else if (saved && saved.deviceId === 'custom') {
+          document.getElementById('deviceSelect').value = 'custom';
+          document.getElementById('customW').value = String(state.deviceWidth);
+          document.getElementById('customH').value = String(state.deviceHeight);
+          document.getElementById('customResWrap').classList.remove('hidden');
+          phoneFrame.style.aspectRatio = `${state.deviceWidth} / ${state.deviceHeight}`;
+          resolutionBadge.textContent = `${state.deviceWidth} × ${state.deviceHeight} · PNG`;
+        } else {
+          applyDeviceById(saved && saved.deviceId ? saved.deviceId : (state.os === 'ios' ? 'ip15p' : 's24u'));
+        }
         if (['year', 'countdown', 'life'].includes(p.get('mode'))) state.mode = p.get('mode');
         if (CONCEPTS.some(c => c.id === p.get('concept'))) state.concept = p.get('concept');
         if (THEMES.some(t => t.id === p.get('theme'))) applyTheme(p.get('theme'), true);
@@ -5606,14 +5984,28 @@
         syncPhotoUI();
         setMode(state.mode);
         syncInputsFromState();
+        document.getElementById('baseBgPicker').value = state.baseBg;
+        document.getElementById('baseBgHex').textContent = state.baseBg.toUpperCase();
+        document.getElementById('meshSlider').value = state.meshIntensity;
+        document.getElementById('meshVal').textContent = `${state.meshIntensity}%`;
+        document.getElementById('grainSlider').value = state.grainAmount;
+        document.getElementById('grainVal').textContent = `${state.grainAmount}%`;
+        document.querySelectorAll('.theme-card').forEach(c => c.classList.toggle('active', c.dataset.themeId === state.themeId));
+        document.querySelectorAll('[data-quick-theme]').forEach(c => c.classList.toggle('active', c.dataset.quickTheme === state.themeId && !state.photoActive));
+        document.getElementById('activeThemeName').textContent = getTheme().name;
+        document.querySelectorAll('[data-color-mode]').forEach(b => b.classList.toggle('active', b.dataset.colorMode === state.colorMode));
+        document.querySelectorAll('[data-dot-shape]').forEach(b => b.classList.toggle('active', b.dataset.dotShape === state.dotShape));
+        document.querySelectorAll('[data-year-layout]').forEach(b => b.classList.toggle('active', b.dataset.yearLayout === state.yearLayout));
+        document.getElementById('toggleAgeLabels').classList.toggle('active', state.showAgeLabels);
         renderWallpaper();
 
-        // Show personalized onboarding on fresh visit (skip if shared URL preset)
-        if (!hasPreset) {
+        // Show onboarding only on fresh visit (skip if URL preset or returning user)
+        if (!hasPreset && !wizardDone) {
           openWizard();
         } else {
           setDeckTab('foryou');
         }
+        bootComplete = true;
 
         // Observe main phone frame visibility to auto-show PiP on mobile scroll
         if ('IntersectionObserver' in window) {
