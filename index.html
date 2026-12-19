@@ -319,6 +319,7 @@
       background: #000;
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
       transition: border-radius 0.25s ease;
+      container-type: inline-size;
     }
 
     .phone-frame.os-ios .phone-screen {
@@ -379,7 +380,8 @@
       justify-content: space-between;
       padding: 0 2.4%;
       margin-bottom: 5.5%;
-      font-size: clamp(9px, 1.3vh, 11px);
+      font-size: clamp(6px, 1.3vh, 11px);
+      font-size: clamp(5px, 3.6cqw, 11px);
       font-weight: 600;
     }
 
@@ -419,7 +421,8 @@
     }
 
     .ios-date {
-      font-size: clamp(11px, 1.7vh, 14.5px);
+      font-size: clamp(8px, 1.7vh, 14.5px);
+      font-size: clamp(6.5px, 4.7cqw, 14.5px);
       font-weight: 600;
       opacity: 0.92;
       margin-bottom: 0.4%;
@@ -427,7 +430,8 @@
 
     .ios-clock {
       font-family: 'SF Pro Rounded', 'SF Pro Display', 'Inter', -apple-system, sans-serif;
-      font-size: clamp(46px, 8vh, 72px);
+      font-size: clamp(28px, 8vh, 72px);
+      font-size: clamp(20px, 23cqw, 72px);
       font-weight: 700;
       line-height: 0.96;
       letter-spacing: -0.04em;
@@ -458,19 +462,22 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: clamp(8.5px, 1.1vh, 10px);
+      font-size: clamp(5.5px, 1.1vh, 10px);
+      font-size: clamp(4.8px, 3.2cqw, 10px);
       font-weight: 600;
     }
 
     .widget-circle {
-      width: clamp(30px, 4.5vh, 40px);
-      height: clamp(30px, 4.5vh, 40px);
+      width: clamp(18px, 4.5vh, 40px);
+      height: clamp(18px, 4.5vh, 40px);
+      width: clamp(16px, 12.5cqw, 40px);
+      height: clamp(16px, 12.5cqw, 40px);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -479,7 +486,8 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: clamp(8px, 1.05vh, 9.5px);
+      font-size: clamp(5px, 1.05vh, 9.5px);
+      font-size: clamp(4.5px, 3cqw, 9.5px);
       font-weight: 700;
     }
 
@@ -504,8 +512,10 @@
     }
 
     .os-round-btn {
-      width: clamp(32px, 4.7vh, 42px);
-      height: clamp(32px, 4.7vh, 42px);
+      width: clamp(18px, 4.7vh, 42px);
+      height: clamp(18px, 4.7vh, 42px);
+      width: clamp(16px, 13.5cqw, 42px);
+      height: clamp(16px, 13.5cqw, 42px);
       border-radius: 50%;
       background: rgba(24, 24, 27, 0.42);
       backdrop-filter: blur(14px);
@@ -558,15 +568,18 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      font-size: clamp(8.5px, 1.2vh, 10.5px);
+      font-size: clamp(6px, 1.2vh, 10.5px);
+      font-size: clamp(5px, 3.4cqw, 10.5px);
       font-weight: 500;
       margin-bottom: 6.5%;
       opacity: 0.9;
     }
 
     .android-punch-hole {
-      width: clamp(9px, 1.4vh, 12px);
-      height: clamp(9px, 1.4vh, 12px);
+      width: clamp(5px, 1.4vh, 12px);
+      height: clamp(5px, 1.4vh, 12px);
+      width: clamp(4.5px, 3.8cqw, 12px);
+      height: clamp(4.5px, 3.8cqw, 12px);
       border-radius: 50%;
       background: #000;
       box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 0 2px rgba(56, 189, 248, 0.35);
@@ -580,14 +593,16 @@
     }
 
     .android-status-right svg {
-      height: clamp(8.5px, 1.15vh, 10.5px);
+      height: clamp(5.5px, 1.15vh, 10.5px);
+      height: clamp(5px, 3.2cqw, 10.5px);
       width: auto;
       fill: currentColor;
     }
 
     .android-glance {
       font-family: var(--font-geo);
-      font-size: clamp(11px, 1.6vh, 13.5px);
+      font-size: clamp(7.5px, 1.6vh, 13.5px);
+      font-size: clamp(6px, 4.4cqw, 13.5px);
       font-weight: 500;
       letter-spacing: 0.01em;
       opacity: 0.92;
@@ -596,7 +611,8 @@
 
     .android-clock {
       font-family: var(--font-geo);
-      font-size: clamp(46px, 8.2vh, 72px);
+      font-size: clamp(28px, 8.2vh, 72px);
+      font-size: clamp(20px, 23cqw, 72px);
       font-weight: 500;
       line-height: 0.94;
       letter-spacing: -0.05em;
@@ -704,7 +720,6 @@
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       box-shadow: var(--shadow-studio);
-      overflow: hidden;
     }
 
     /* Top Workspace Switcher */
@@ -715,6 +730,7 @@
       padding: 10px 14px 8px;
       border-bottom: 1px solid var(--border-subtle);
       background: rgba(0, 0, 0, 0.25);
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     }
 
     .deck-mode-tab {
@@ -1450,9 +1466,15 @@
 
     /* Sticky Export Bar */
     .export-bar {
-      padding: 14px 18px 16px;
-      background: rgba(12, 12, 16, 0.95);
+      position: sticky;
+      bottom: 0;
+      z-index: 25;
+      padding: 13px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+      background: rgba(12, 12, 16, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border-subtle);
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1924,6 +1946,329 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Mobile-Only Toolbar Helper */
+    .mobile-only-btn {
+      display: none;
+    }
+
+    /* ============================================================
+       Floating Picture-in-Picture (PiP) Live Mini-Phone (Mobile)
+       ============================================================ */
+    .pip-floating {
+      position: fixed;
+      top: 62px;
+      right: 12px;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-14px) scale(0.88);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, left 0.24s ease, right 0.24s ease;
+    }
+
+    .pip-floating.side-left {
+      right: auto;
+      left: 12px;
+    }
+
+    .pip-floating.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .pip-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pip-floating.minimized .pip-body {
+      display: none;
+    }
+
+    .pip-restore-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      background: rgba(14, 14, 18, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #ecfdf5;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .pip-floating.minimized .pip-restore-pill {
+      display: inline-flex;
+    }
+
+    .pip-device {
+      position: relative;
+      width: 88px;
+      aspect-ratio: 1179 / 2556;
+      padding: 3px;
+      background: linear-gradient(145deg, #52525b, #18181b 55%, #3f3f46);
+      box-shadow:
+        0 18px 44px -8px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 255, 255, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.22s ease;
+      touch-action: pan-y;
+    }
+
+    .pip-floating.zoomed .pip-device {
+      width: 142px;
+      padding: 4px;
+    }
+
+    .pip-device.os-ios {
+      border-radius: 16px;
+    }
+
+    .pip-floating.zoomed .pip-device.os-ios {
+      border-radius: 22px;
+    }
+
+    .pip-device.os-android {
+      border-radius: 10px;
+    }
+
+    .pip-floating.zoomed .pip-device.os-android {
+      border-radius: 14px;
+    }
+
+    .pip-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      cursor: pointer;
+      container-type: inline-size;
+    }
+
+    .pip-device.os-ios .pip-screen {
+      border-radius: 13px;
+    }
+
+    .pip-floating.zoomed .pip-device.os-ios .pip-screen {
+      border-radius: 18px;
+    }
+
+    .pip-device.os-android .pip-screen {
+      border-radius: 7px;
+    }
+
+    .pip-floating.zoomed .pip-device.os-android .pip-screen {
+      border-radius: 10px;
+    }
+
+    #pipCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pip-lock-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5% 6% 4%;
+      color: rgba(255, 255, 255, 0.94);
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .pip-lock-overlay.hidden-ui {
+      opacity: 0;
+    }
+
+    .pip-lock-overlay.light-theme {
+      color: rgba(15, 23, 42, 0.9);
+    }
+
+    .pip-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .pip-cutout-ios {
+      width: 30%;
+      height: 5px;
+      height: 6cqw;
+      border-radius: 999px;
+      background: #000;
+      margin-bottom: 6%;
+    }
+
+    .pip-cutout-android {
+      display: none;
+      width: 5px;
+      height: 5px;
+      width: 5.2cqw;
+      height: 5.2cqw;
+      border-radius: 50%;
+      background: #000;
+      margin-bottom: 7%;
+    }
+
+    .pip-device.os-android .pip-cutout-ios {
+      display: none;
+    }
+
+    .pip-device.os-android .pip-cutout-android {
+      display: block;
+    }
+
+    .pip-date {
+      font-size: 5px;
+      font-size: 5.4cqw;
+      font-weight: 600;
+      opacity: 0.9;
+      margin-bottom: 1%;
+    }
+
+    .pip-clock {
+      font-size: 19px;
+      font-size: 22cqw;
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.22);
+    }
+
+    .pip-device.os-android .pip-clock {
+      font-family: var(--font-geo);
+      font-weight: 500;
+    }
+
+    .pip-lock-overlay.light-theme .pip-clock {
+      text-shadow: none;
+    }
+
+    .pip-widgets {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      margin-top: 5%;
+      width: 100%;
+      transition: opacity 0.16s ease;
+    }
+
+    .pip-widgets.hidden-widgets {
+      opacity: 0;
+    }
+
+    .pip-w-dot {
+      width: 11px;
+      height: 11px;
+      width: 12cqw;
+      height: 12cqw;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .pip-w-pill {
+      width: 24px;
+      height: 10px;
+      width: 28cqw;
+      height: 10cqw;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .pip-lock-overlay.light-theme .pip-w-dot,
+    .pip-lock-overlay.light-theme .pip-w-pill {
+      background: rgba(15, 23, 42, 0.14);
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+
+    .pip-home-bar {
+      width: 36%;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.72;
+    }
+
+    .pip-zoom-hint {
+      position: absolute;
+      right: 4px;
+      bottom: 6px;
+      padding: 1px 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.58);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 7.5px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .pip-controls {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 4px;
+      border-radius: 999px;
+      background: rgba(14, 14, 18, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+    }
+
+    .pip-ctrl-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .pip-ctrl-btn:hover,
+    .pip-ctrl-btn:active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .pip-ctrl-btn.active {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+    }
+
+    /* Hide PiP completely on wide desktop where side-by-side sticky already works */
+    @media (min-width: 981px) {
+      .pip-floating {
+        display: none !important;
+      }
+    }
+
     /* Responsive */
     @media (max-width: 980px) {
       .workspace {
@@ -1935,10 +2280,54 @@
       .preview-stage {
         position: static;
         min-height: auto;
+        transition: padding 0.22s ease;
+      }
+
+      .preview-stage.mobile-pinned {
+        position: sticky;
+        top: 53px;
+        z-index: 35;
+        background: rgba(7, 7, 9, 0.9);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        margin: -14px -14px 4px;
+        padding: 10px 14px 8px;
+        gap: 8px;
+        border-bottom: 1px solid var(--border-subtle);
       }
 
       .phone-frame {
-        height: min(60vh, 500px);
+        height: min(56vh, 470px);
+      }
+
+      .preview-stage.mobile-pinned .phone-frame {
+        height: min(30vh, 245px);
+        padding: 5px;
+      }
+
+      .preview-stage.mobile-pinned .phone-frame.os-ios {
+        border-radius: 26px;
+      }
+
+      .preview-stage.mobile-pinned .phone-frame.os-ios .phone-screen {
+        border-radius: 21px;
+      }
+
+      .preview-stage.mobile-pinned .phone-frame.os-android {
+        border-radius: 16px;
+      }
+
+      .preview-stage.mobile-pinned .phone-frame.os-android .phone-screen {
+        border-radius: 12px;
+      }
+
+      .preview-stage.mobile-pinned .phone-frame::before,
+      .preview-stage.mobile-pinned .phone-frame::after {
+        display: none;
+      }
+
+      .mobile-only-btn {
+        display: inline-flex;
       }
 
       .brand-tagline {
@@ -1950,11 +2339,47 @@
       }
 
       .export-actions {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1.35fr 1fr;
       }
     }
 
     @media (max-width: 560px) {
+      .phone-frame {
+        height: min(46vh, 390px);
+      }
+
+      .preview-toolbar {
+        gap: 4px;
+        padding: 5px 8px;
+      }
+
+      .pill-toggle {
+        padding: 4px 8px;
+        font-size: 10.5px;
+      }
+
+      .res-badge {
+        display: none;
+      }
+
+      .toolbar-divider {
+        display: none;
+      }
+
+      .export-bar {
+        padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .export-actions {
+        grid-template-columns: 1.35fr 1fr;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        padding: 11px 10px;
+        font-size: 12px;
+      }
+
       .field-grid,
       .wiz-os-grid,
       .wiz-vibe-grid {
@@ -2173,6 +2598,10 @@
         </button>
         <button type="button" class="pill-toggle" id="toggleLiveClock">
           <span id="liveClockLabel">09:41</span>
+        </button>
+        <button type="button" class="pill-toggle mobile-only-btn" id="togglePinMobile" title="Pin preview to top while scrolling">
+          <span class="pill-dot"></span>
+          <span id="pinMobileLabel">Pin Top</span>
         </button>
         <div class="toolbar-divider"></div>
         <span class="res-badge" id="resolutionBadge">1179 × 2556 · PNG</span>
@@ -2890,6 +3319,39 @@
     </div>
   </div>
 
+  <!-- Floating Picture-in-Picture (PiP) Live Mini-Phone for Mobile -->
+  <div class="pip-floating" id="pipFloating" aria-label="Live mini wallpaper preview">
+    <button type="button" class="pip-restore-pill" id="btnPipRestore">📱 Live Preview</button>
+    <div class="pip-body">
+      <div class="pip-device os-ios" id="pipDevice">
+        <div class="pip-screen" id="pipScreen" title="Tap to zoom preview">
+          <canvas id="pipCanvas" width="240" height="520"></canvas>
+          <div class="pip-lock-overlay" id="pipLockOverlay" aria-hidden="true">
+            <div class="pip-top">
+              <div class="pip-cutout-ios"></div>
+              <div class="pip-cutout-android"></div>
+              <div class="pip-date" id="pipDate">Sat, Dec 19</div>
+              <div class="pip-clock" id="pipClock">09:41</div>
+              <div class="pip-widgets hidden-widgets" id="pipWidgets">
+                <span class="pip-w-dot"></span>
+                <span class="pip-w-pill"></span>
+              </div>
+            </div>
+            <div class="pip-home-bar"></div>
+          </div>
+          <span class="pip-zoom-hint" id="pipZoomHint">⤢</span>
+        </div>
+      </div>
+      <div class="pip-controls" role="toolbar" aria-label="Mini preview controls">
+        <button type="button" class="pip-ctrl-btn" id="btnPipSide" title="Move left or right">⇄</button>
+        <button type="button" class="pip-ctrl-btn" id="btnPipZoom" title="Toggle zoom">⤢</button>
+        <button type="button" class="pip-ctrl-btn" id="btnPipPin" title="Pin preview dock to top">📌</button>
+        <button type="button" class="pip-ctrl-btn" id="btnPipTop" title="Scroll back to top">↑</button>
+        <button type="button" class="pip-ctrl-btn" id="btnPipMin" title="Minimize preview">—</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -3091,6 +3553,11 @@
         showLockUI: true,
         showWidgets: false,
         useLiveClock: false,
+        mobilePinned: false,
+        pipZoomed: false,
+        pipSide: 'right',
+        pipMinimized: false,
+        heroInView: true,
         downloadsCount: 0
       };
 
@@ -3121,6 +3588,12 @@
       // DOM refs
       const canvas = document.getElementById('wallpaperCanvas');
       const ctx = canvas.getContext('2d', { alpha: false });
+      const pipCanvas = document.getElementById('pipCanvas');
+      const pipCtx = pipCanvas.getContext('2d', { alpha: false });
+      const pipFloating = document.getElementById('pipFloating');
+      const pipDevice = document.getElementById('pipDevice');
+      const pipLockOverlay = document.getElementById('pipLockOverlay');
+      const previewStage = document.querySelector('.preview-stage');
       const phoneFrame = document.getElementById('phoneFrame');
       const lockOverlay = document.getElementById('lockOverlay');
       const overlayIOS = document.getElementById('overlayIOS');
@@ -4118,6 +4591,43 @@
         }
 
         updateStatsUI(data);
+        syncPipCanvas(isLightBg);
+      }
+
+      function syncPipCanvas(isLightBg) {
+        if (!pipCanvas || !pipCtx) return;
+        const targetW = 240;
+        const targetH = Math.max(120, Math.round(targetW * (state.deviceHeight / state.deviceWidth)));
+        if (pipCanvas.width !== targetW || pipCanvas.height !== targetH) {
+          pipCanvas.width = targetW;
+          pipCanvas.height = targetH;
+        }
+        pipDevice.style.aspectRatio = `${state.deviceWidth} / ${state.deviceHeight}`;
+        pipLockOverlay.classList.toggle('light-theme', isLightBg);
+        pipCtx.drawImage(canvas, 0, 0, pipCanvas.width, pipCanvas.height);
+      }
+
+      function updatePipVisibility() {
+        const isMobileViewport = window.innerWidth <= 980;
+        const wizardOpen = document.getElementById('wizardOverlay').classList.contains('open');
+        const anyModalOpen = document.querySelector('.modal-backdrop.open') !== null;
+        const showPip = isMobileViewport && !state.heroInView && !state.mobilePinned && !wizardOpen && !anyModalOpen;
+        pipFloating.classList.toggle('visible', showPip);
+        pipFloating.classList.toggle('side-left', state.pipSide === 'left');
+        pipFloating.classList.toggle('zoomed', state.pipZoomed);
+        pipFloating.classList.toggle('minimized', state.pipMinimized);
+        document.getElementById('pipZoomHint').textContent = state.pipZoomed ? '⤡' : '⤢';
+        document.getElementById('btnPipZoom').classList.toggle('active', state.pipZoomed);
+        document.getElementById('btnPipPin').classList.toggle('active', state.mobilePinned);
+      }
+
+      function setMobilePinned(pinned) {
+        state.mobilePinned = pinned;
+        previewStage.classList.toggle('mobile-pinned', pinned);
+        const btn = document.getElementById('togglePinMobile');
+        btn.classList.toggle('active', pinned);
+        document.getElementById('pinMobileLabel').textContent = pinned ? 'Pinned' : 'Pin Top';
+        updatePipVisibility();
       }
 
       // ============================================================
@@ -4291,6 +4801,8 @@
         const isIOS = state.os === 'ios';
         phoneFrame.classList.toggle('os-ios', isIOS);
         phoneFrame.classList.toggle('os-android', !isIOS);
+        pipDevice.classList.toggle('os-ios', isIOS);
+        pipDevice.classList.toggle('os-android', !isIOS);
         overlayIOS.classList.toggle('hidden', !isIOS);
         overlayAndroid.classList.toggle('hidden', isIOS);
         document.getElementById('osQuickLabel').textContent = isIOS ? 'iOS' : 'Android';
@@ -4400,6 +4912,8 @@
           : '09:41';
         document.getElementById('iosClock').textContent = timeStr;
         document.getElementById('androidClock').textContent = timeStr;
+        document.getElementById('pipClock').textContent = timeStr;
+        document.getElementById('pipDate').textContent = `${dShort[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
         document.getElementById('liveClockLabel').textContent = state.useLiveClock ? 'Live' : '09:41';
       }
 
@@ -4509,10 +5023,12 @@
         document.getElementById('wizExpectancy').value = String(state.lifeExpectancy);
         renderWizardStep();
         document.getElementById('wizardOverlay').classList.add('open');
+        updatePipVisibility();
       }
 
       function closeWizard() {
         document.getElementById('wizardOverlay').classList.remove('open');
+        updatePipVisibility();
       }
 
       function renderWizardStep() {
@@ -4589,6 +5105,7 @@
         }
         document.getElementById('savePreviewImg').src = canvas.toDataURL('image/png');
         document.getElementById('saveModal').classList.add('open');
+        updatePipVisibility();
       }
 
       function handleSharePreset() {
@@ -4631,12 +5148,28 @@
         document.getElementById('btnChangeSetup').addEventListener('click', openWizard);
         document.getElementById('btnRandomize').addEventListener('click', handleShuffle);
         document.getElementById('btnSharePreset').addEventListener('click', handleSharePreset);
-        document.getElementById('btnGuide').addEventListener('click', () => document.getElementById('guideModal').classList.add('open'));
+        document.getElementById('btnGuide').addEventListener('click', () => {
+          document.getElementById('guideModal').classList.add('open');
+          updatePipVisibility();
+        });
 
         // Modals close
-        document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.closeModal).classList.remove('open')));
-        document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); }));
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); });
+        document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => {
+          document.getElementById(b.dataset.closeModal).classList.remove('open');
+          updatePipVisibility();
+        }));
+        document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => {
+          if (e.target === bd) {
+            bd.classList.remove('open');
+            updatePipVisibility();
+          }
+        }));
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+            updatePipVisibility();
+          }
+        });
 
         // Photo Upload
         document.getElementById('photoUploadInput').addEventListener('change', e => {
@@ -4662,18 +5195,67 @@
           state.showLockUI = !state.showLockUI;
           this.classList.toggle('active', state.showLockUI);
           lockOverlay.classList.toggle('hidden-ui', !state.showLockUI);
+          pipLockOverlay.classList.toggle('hidden-ui', !state.showLockUI);
         });
         document.getElementById('toggleWidgets').addEventListener('click', function () {
           state.showWidgets = !state.showWidgets;
           this.classList.toggle('active', state.showWidgets);
           document.getElementById('iosWidgets').classList.toggle('hidden-widgets', !state.showWidgets);
           document.getElementById('androidWidgets').classList.toggle('hidden-widgets', !state.showWidgets);
+          document.getElementById('pipWidgets').classList.toggle('hidden-widgets', !state.showWidgets);
         });
         document.getElementById('toggleLiveClock').addEventListener('click', function () {
           state.useLiveClock = !state.useLiveClock;
           this.classList.toggle('active', state.useLiveClock);
           updateClockOverlay();
         });
+        document.getElementById('togglePinMobile').addEventListener('click', () => {
+          setMobilePinned(!state.mobilePinned);
+          showToast(state.mobilePinned ? 'Preview pinned to top' : 'Floating mini-preview enabled');
+        });
+
+        // Floating PiP Mini-Phone Interactions
+        const toggleZoom = () => {
+          state.pipZoomed = !state.pipZoomed;
+          updatePipVisibility();
+        };
+        document.getElementById('pipScreen').addEventListener('click', toggleZoom);
+        document.getElementById('btnPipZoom').addEventListener('click', toggleZoom);
+        document.getElementById('btnPipSide').addEventListener('click', () => {
+          state.pipSide = state.pipSide === 'right' ? 'left' : 'right';
+          updatePipVisibility();
+        });
+        document.getElementById('btnPipPin').addEventListener('click', () => {
+          setMobilePinned(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast('Pinned preview dock to top');
+        });
+        document.getElementById('btnPipTop').addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.getElementById('btnPipMin').addEventListener('click', () => {
+          state.pipMinimized = true;
+          updatePipVisibility();
+        });
+        document.getElementById('btnPipRestore').addEventListener('click', () => {
+          state.pipMinimized = false;
+          updatePipVisibility();
+        });
+
+        // Horizontal swipe left/right on PiP mini-phone
+        let pipTouchStartX = null;
+        pipDevice.addEventListener('touchstart', e => {
+          if (e.touches && e.touches.length === 1) pipTouchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        pipDevice.addEventListener('touchend', e => {
+          if (pipTouchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - pipTouchStartX;
+          pipTouchStartX = null;
+          if (Math.abs(dx) > 36) {
+            state.pipSide = dx > 0 ? 'right' : 'left';
+            updatePipVisibility();
+          }
+        }, { passive: true });
 
         // Deck Tabs & Subtabs
         document.querySelectorAll('.deck-mode-tab').forEach(b => b.addEventListener('click', () => setDeckTab(b.dataset.deck)));
@@ -5032,6 +5614,26 @@
         } else {
           setDeckTab('foryou');
         }
+
+        // Observe main phone frame visibility to auto-show PiP on mobile scroll
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(entries => {
+            const entry = entries[0];
+            if (!entry) return;
+            state.heroInView = entry.intersectionRatio >= 0.28;
+            updatePipVisibility();
+          }, { threshold: [0, 0.28, 0.6] });
+          io.observe(phoneFrame);
+        } else {
+          window.addEventListener('scroll', () => {
+            const rect = phoneFrame.getBoundingClientRect();
+            const visibleH = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+            state.heroInView = rect.height > 0 && (visibleH / rect.height) >= 0.28;
+            updatePipVisibility();
+          }, { passive: true });
+        }
+        window.addEventListener('resize', updatePipVisibility);
+        updatePipVisibility();
 
         setInterval(() => { if (state.useLiveClock) updateClockOverlay(); }, 15000);
         if (document.fonts && document.fonts.ready) {
