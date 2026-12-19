@@ -1,0 +1,18 @@
+{
+  "name": "LockGrid",
+  "short_name": "LockGrid",
+  "description": "Minimalist lock screen wallpapers with daily live updates, 5 visual concepts, and smart time perspectives.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
