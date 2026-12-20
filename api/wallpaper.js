@@ -1,5 +1,7 @@
 'use strict';
 
+const fs = require('fs');
+const path = require('path');
 const { Resvg } = require('@resvg/resvg-js');
 
 // ============================================================
@@ -20,8 +22,16 @@ const MONTH_LETTERS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D
 const MONTH_SHORT = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
 // ============================================================
-// Font Caching (fetched once per cold start, retries on transient error)
+// Font Caching (bundled TTFs in api/fonts + curl UA fallback)
 // ============================================================
+const BUNDLED_FONT_FILES = [
+  'Inter-Medium.ttf',
+  'Inter-Bold.ttf',
+  'JetBrainsMono-SemiBold.ttf',
+  'SpaceGrotesk-Bold.ttf',
+  'InstrumentSerif-Regular.ttf',
+  'InstrumentSerif-Italic.ttf'
+];
 let cachedFontBuffers = null;
 let lastFontAttemptTs = 0;
 
@@ -37,14 +47,34 @@ async function fetchWithTimeout(url, options, timeoutMs) {
 
 async function loadFontsOnce() {
   if (cachedFontBuffers && cachedFontBuffers.length > 0) return cachedFontBuffers;
+
+  // 1. Primary: Zero-latency bundled TTF fonts in api/fonts/
+  const localBuffers = [];
+  const fontsDir = path.join(__dirname, 'fonts');
+  for (const fname of BUNDLED_FONT_FILES) {
+    try {
+      const fp = path.join(fontsDir, fname);
+      if (fs.existsSync(fp)) {
+        localBuffers.push(fs.readFileSync(fp));
+      }
+    } catch {
+      // Ignore individual read error
+    }
+  }
+  if (localBuffers.length > 0) {
+    cachedFontBuffers = localBuffers;
+    return cachedFontBuffers;
+  }
+
+  // 2. Fallback: Fetch raw TTF URLs from Google Fonts using curl UA
   const now = Date.now();
   if (now - lastFontAttemptTs < 30000 && cachedFontBuffers !== null) {
     return cachedFontBuffers;
   }
   lastFontAttemptTs = now;
 
-  const ua = 'Mozilla/5.0 (BB10; Touch) AppleWebKit/537.1+ (KHTML, like Gecko) Version/10.0.0.1337 Mobile Safari/537.1+';
-  const cssUrl = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap';
+  const ua = 'curl/7.68.0';
+  const cssUrl = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@500;700&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@700&display=swap';
 
   try {
     const cssRes = await fetchWithTimeout(cssUrl, { headers: { 'User-Agent': ua } }, 3500);
@@ -964,7 +994,7 @@ module.exports = async function handler(req, res) {
         : { mode: 'height', value: Math.min(cfg.h, 3840) },
       font: {
         fontBuffers,
-        loadSystemFonts: true,
+        loadSystemFonts: fontBuffers.length === 0,
         defaultFontFamily: 'Inter'
       }
     });
