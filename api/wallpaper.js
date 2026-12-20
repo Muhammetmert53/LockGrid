@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { Resvg } = require('@resvg/resvg-js');
 
@@ -22,7 +23,7 @@ const MONTH_LETTERS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D
 const MONTH_SHORT = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
 // ============================================================
-// Font Caching (bundled TTFs in api/fonts + curl UA fallback)
+// Font Resolution (@resvg/resvg-js Node NAPI uses fontFiles[])
 // ============================================================
 const BUNDLED_FONT_FILES = [
   'Inter-Medium.ttf',
@@ -32,7 +33,7 @@ const BUNDLED_FONT_FILES = [
   'InstrumentSerif-Regular.ttf',
   'InstrumentSerif-Italic.ttf'
 ];
-let cachedFontBuffers = null;
+let cachedFontFiles = null;
 let lastFontAttemptTs = 0;
 
 async function fetchWithTimeout(url, options, timeoutMs) {
@@ -45,31 +46,34 @@ async function fetchWithTimeout(url, options, timeoutMs) {
   }
 }
 
-async function loadFontsOnce() {
-  if (cachedFontBuffers && cachedFontBuffers.length > 0) return cachedFontBuffers;
+async function resolveFontFilesOnce() {
+  if (cachedFontFiles && cachedFontFiles.length > 0) return cachedFontFiles;
 
-  // 1. Primary: Zero-latency bundled TTF fonts in api/fonts/
-  const localBuffers = [];
-  const fontsDir = path.join(__dirname, 'fonts');
-  for (const fname of BUNDLED_FONT_FILES) {
-    try {
-      const fp = path.join(fontsDir, fname);
-      if (fs.existsSync(fp)) {
-        localBuffers.push(fs.readFileSync(fp));
+  // 1. Primary: Bundled TTF files in api/fonts/
+  const candidateDirs = [
+    path.join(__dirname, 'fonts'),
+    path.join(process.cwd(), 'api', 'fonts')
+  ];
+  for (const dir of candidateDirs) {
+    const found = [];
+    for (const fname of BUNDLED_FONT_FILES) {
+      const fp = path.join(dir, fname);
+      try {
+        if (fs.existsSync(fp)) found.push(fp);
+      } catch {
+        // Ignore stat error
       }
-    } catch {
-      // Ignore individual read error
+    }
+    if (found.length > 0) {
+      cachedFontFiles = found;
+      return cachedFontFiles;
     }
   }
-  if (localBuffers.length > 0) {
-    cachedFontBuffers = localBuffers;
-    return cachedFontBuffers;
-  }
 
-  // 2. Fallback: Fetch raw TTF URLs from Google Fonts using curl UA
+  // 2. Fallback: Fetch raw TTF URLs from Google Fonts into /tmp
   const now = Date.now();
-  if (now - lastFontAttemptTs < 30000 && cachedFontBuffers !== null) {
-    return cachedFontBuffers;
+  if (now - lastFontAttemptTs < 30000 && cachedFontFiles !== null) {
+    return cachedFontFiles;
   }
   lastFontAttemptTs = now;
 
@@ -79,31 +83,37 @@ async function loadFontsOnce() {
   try {
     const cssRes = await fetchWithTimeout(cssUrl, { headers: { 'User-Agent': ua } }, 3500);
     if (!cssRes.ok) {
-      cachedFontBuffers = [];
+      cachedFontFiles = [];
       return [];
     }
     const cssText = await cssRes.text();
     const matches = [...cssText.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+\.ttf)\)/g)];
     const uniqueUrls = [...new Set(matches.map(m => m[1]))].slice(0, 8);
     if (!uniqueUrls.length) {
-      cachedFontBuffers = [];
+      cachedFontFiles = [];
       return [];
     }
 
+    const tmpDir = path.join(os.tmpdir(), 'lockgrid-fonts');
+    try { fs.mkdirSync(tmpDir, { recursive: true }); } catch {}
+
     const results = await Promise.allSettled(
-      uniqueUrls.map(async u => {
+      uniqueUrls.map(async (u, idx) => {
+        const dest = path.join(tmpDir, `lg-font-${idx}.ttf`);
+        if (fs.existsSync(dest)) return dest;
         const r = await fetchWithTimeout(u, {}, 3500);
         if (!r.ok) return null;
-        return Buffer.from(await r.arrayBuffer());
+        fs.writeFileSync(dest, Buffer.from(await r.arrayBuffer()));
+        return dest;
       })
     );
     const loaded = results
       .filter(x => x.status === 'fulfilled' && x.value)
       .map(x => x.value);
-    cachedFontBuffers = loaded;
-    return cachedFontBuffers;
+    cachedFontFiles = loaded;
+    return cachedFontFiles;
   } catch {
-    cachedFontBuffers = [];
+    cachedFontFiles = [];
     return [];
   }
 }
@@ -983,9 +993,9 @@ module.exports = async function handler(req, res) {
       dim: clamp(q.dim, 0, 85, 50)
     };
 
-    const [svgString, fontBuffers] = await Promise.all([
+    const [svgString, fontFiles] = await Promise.all([
       Promise.resolve(buildWallpaperSvg(cfg, today)),
-      loadFontsOnce()
+      resolveFontFilesOnce()
     ]);
 
     const resvg = new Resvg(svgString, {
@@ -993,9 +1003,12 @@ module.exports = async function handler(req, res) {
         ? { mode: 'width', value: Math.min(cfg.w, 3840) }
         : { mode: 'height', value: Math.min(cfg.h, 3840) },
       font: {
-        fontBuffers,
-        loadSystemFonts: fontBuffers.length === 0,
-        defaultFontFamily: 'Inter'
+        fontFiles,
+        loadSystemFonts: fontFiles.length === 0,
+        defaultFontFamily: 'Inter',
+        sansSerifFamily: 'Inter',
+        serifFamily: 'Instrument Serif',
+        monospaceFamily: 'JetBrains Mono'
       }
     });
     const pngData = resvg.render();
