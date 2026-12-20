@@ -1,0 +1,29 @@
+{
+  "name": "LockGrid — Minimalist Wallpaper Studio",
+  "short_name": "LockGrid",
+  "description": "Minimalist lock screen & desktop wallpapers with daily live auto-sync, 5 visual concepts, and smart time perspectives.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
